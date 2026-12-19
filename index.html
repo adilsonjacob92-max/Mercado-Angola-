@@ -145,6 +145,34 @@
     .product-price { margin: 8px 0 5px; color: var(--green-dark); font-size: 17px; font-weight: 850; letter-spacing: -.3px; }
     .product-meta { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
     .product-meta svg { width: 13px; height: 13px; flex: 0 0 auto; }
+    .message-seller { width:100%; margin-top:12px; }
+    .seller-profile { margin-top:9px; border:1px solid var(--line); border-radius:11px; background:var(--paper); }
+    .seller-profile summary { min-height:44px; display:flex; align-items:center; padding:10px 12px; color:var(--green-dark); font-size:12px; font-weight:750; cursor:pointer; }
+    .seller-profile-body { padding:0 12px 12px; color:var(--muted); font-size:12px; line-height:1.55; overflow-wrap:anywhere; }
+    .seller-profile-body strong { color:var(--ink); }
+    .profile-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0 24px; padding:20px; background:var(--paper); border:1px solid var(--line); border-radius:18px; }
+    .profile-form[hidden] { display:none; }
+    .profile-form h2, .profile-form .profile-public-note, .profile-form .profile-form-actions, .profile-form .form-status { grid-column:1/-1; }
+    .profile-public-note { margin:0; color:var(--muted); font-size:12px; line-height:1.55; }
+    @media(max-width:760px){ .profile-form { grid-template-columns:1fr; } }
+    .conversation-layout { display:grid; grid-template-columns:minmax(220px, .8fr) minmax(0, 1.5fr); gap:14px; align-items:start; }
+    .conversation-list, .chat-panel { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+    .conversation-list { display:grid; gap:0; }
+    .conversation-item { width:100%; padding:14px; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--line); cursor:pointer; }
+    .conversation-item[aria-current="true"] { background:#edf5ef; }
+    .conversation-item strong, .conversation-item span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .conversation-item strong { color:var(--ink); font-size:13px; }
+    .conversation-item span { margin-top:5px; color:var(--muted); font-size:11px; }
+    .chat-panel { min-height:360px; display:flex; flex-direction:column; }
+    .chat-heading { padding:15px; border-bottom:1px solid var(--line); font-weight:750; }
+    .chat-messages { display:flex; flex:1; flex-direction:column; gap:9px; min-height:230px; max-height:48vh; overflow:auto; padding:14px; }
+    .chat-bubble { max-width:86%; padding:10px 12px; border-radius:14px; background:#f0f3f0; color:var(--ink); font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+    .chat-bubble.mine { align-self:flex-end; color:#fff; background:var(--green); }
+    .chat-bubble time { display:block; margin-top:4px; font-size:10px; opacity:.75; }
+    .chat-compose { display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); }
+    .chat-compose textarea { flex:1; min-width:0; min-height:44px; max-height:120px; resize:vertical; padding:10px; border:1px solid var(--line); border-radius:10px; font:inherit; }
+    .chat-status { margin:0; padding:0 14px 10px; color:var(--muted); font-size:12px; }
+    @media (max-width:760px) { .conversation-layout { grid-template-columns:1fr; } .conversation-list { max-height:180px; overflow:auto; } .chat-panel { min-height:320px; } }
     .search-box { display: flex; align-items: center; gap: 10px; margin: 22px 0 14px; padding: 0 15px; min-height: 52px; background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 5px 18px rgba(28,51,39,.04); }
     .search-box svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--green); }
     .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: 14px; }
@@ -299,19 +327,17 @@
             <div class="welcome-content">
               <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-1.3 10H4.3L3 10Z"/><path d="m5 10 2-6h10l2 6M8 10v10m8-10v10"/></svg></div>
               <h2>O teu mercado começa aqui</h2>
-              <p>Descobre produtos de demonstração e experimenta a pesquisa por nome, categoria, província e preço.</p>
+              <p>Encontra anúncios publicados por pessoas da comunidade ou publica o teu produto.</p>
               <button class="stage-chip" type="button" data-view="pesquisar"><span></span>Explorar produtos</button>
             </div>
           </div>
-          <div class="catalog-toolbar"><h2 class="section-heading">Anúncios de demonstração</h2><button class="text-button" type="button" data-view="pesquisar">Ver pesquisa</button></div>
+          <div class="catalog-toolbar"><h2 class="section-heading">Anúncios publicados</h2><button class="text-button" type="button" data-view="pesquisar">Ver pesquisa</button></div>
           <div class="product-grid" id="home-products" aria-live="polite"></div>
-          <p class="demo-note"><strong>Exemplos fictícios:</strong> estes anúncios e preços servem apenas para demonstrar a interface. Não representam vendedores reais, não foram publicados e não é possível contactar os vendedores.</p>
-          <h2 class="section-heading">Nota sobre esta versão</h2>
-          <div class="coming-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><p><strong>Os anúncios são apenas exemplos locais.</strong> Não ficam disponíveis para outros usuários nem são guardados num serviço online.</p></div>
+          
         </section>
 
         <section class="view" id="view-pesquisar" data-view-panel="pesquisar" aria-labelledby="titulo-pesquisar" hidden>
-          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Descobrir produtos</p><h1 id="titulo-pesquisar">Pesquisar</h1><p class="intro">Encontra produtos nos anúncios de demonstração usando a pesquisa e os filtros.</p></div>
+          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Descobrir produtos</p><h1 id="titulo-pesquisar">Pesquisar</h1><p class="intro">Pesquisa nos anúncios publicados e usa os filtros para encontrar o que procuras.</p></div>
           <label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></svg><span class="sr-only">Pesquisar por nome ou descrição</span><input id="search-query" type="search" placeholder="O que procuras?" autocomplete="off"></label>
           <div class="filters" aria-label="Filtros de produtos">
             <label class="filter-control">Categoria<select id="filter-category"><option value="">Todas as categorias</option></select></label>
@@ -322,7 +348,7 @@
           </div>
           <div class="results-line"><span id="result-count" aria-live="polite"></span><button class="text-button" id="clear-filters" type="button">Limpar filtros</button></div>
           <div class="product-grid" id="search-products" aria-live="polite"></div>
-          <p class="demo-note"><strong>Dados demonstrativos:</strong> os exemplos, localizações e preços são fictícios. Os anúncios publicados aparecem online.</p>
+          
         </section>
 
         <section class="view" id="view-publicar" data-view-panel="publicar" aria-labelledby="titulo-publicar" hidden>
@@ -337,7 +363,6 @@
             <label class="form-field">Estado do produto<select id="listing-condition" name="condition" required><option value="">Escolhe o estado</option><option>Novo</option><option>Usado</option></select></label>
             <label class="form-field">Província<select id="listing-province" name="province" required><option value="">Escolhe a província</option><option>Bengo</option><option>Benguela</option><option>Bié</option><option>Cabinda</option><option>Cuando</option><option>Cuanza Norte</option><option>Cuanza Sul</option><option>Cubango</option><option>Cunene</option><option>Huambo</option><option>Huíla</option><option>Icolo e Bengo</option><option>Luanda</option><option>Lunda Norte</option><option>Lunda Sul</option><option>Malanje</option><option>Moxico</option><option>Moxico Leste</option><option>Namibe</option><option>Uíge</option><option>Zaire</option></select></label>
             <label class="form-field">Município <span class="form-help">Opcional nesta versão.</span><input id="listing-municipality" name="municipality" type="text" maxlength="60" placeholder="Ex.: Belas"></label>
-            <label class="form-field full">Telefone do vendedor<input id="listing-phone" name="phone" type="tel" maxlength="24" inputmode="tel" placeholder="Ex.: +244 9XX XXX XXX" required></label>
             <div class="image-picker full">
               <label for="listing-images">Imagens do produto <span class="form-help">Escolhe até 5 imagens JPG, PNG, WebP ou GIF. Máximo de 5 MB por imagem.</span></label>
               <input id="listing-images" name="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
@@ -351,8 +376,9 @@
         </section>
 
         <section class="view" id="view-mensagens" data-view-panel="mensagens" aria-labelledby="titulo-mensagens" hidden>
-          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Falar com a comunidade</p><h1 id="titulo-mensagens">Mensagens</h1><p class="intro">O ponto de entrada para conversas entre compradores e vendedores.</p></div>
-          <div class="placeholder-panel"><div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></div><h2>Conversas ainda não disponíveis</h2><p>Este ecrã é apenas uma representação visual. Conversas reais ainda não estão ligadas nesta versão.</p></div>
+          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Falar com a comunidade</p><h1 id="titulo-mensagens">Mensagens</h1><p class="intro">As conversas com compradores e vendedores ficam aqui, dentro do Mercado Angola.</p></div>
+          <div id="messages-signin" class="empty-state" hidden>Entra na tua conta para ver e enviar mensagens.</div>
+          <div id="messages-layout" class="conversation-layout" hidden><div id="conversation-list" class="conversation-list" aria-label="As tuas conversas"></div><section class="chat-panel" aria-label="Conversa"><div id="chat-heading" class="chat-heading">Escolhe uma conversa</div><div id="chat-messages" class="chat-messages" aria-live="polite"><div class="empty-state">Seleciona uma conversa ou inicia uma através de um anúncio.</div></div><form id="chat-compose" class="chat-compose" hidden><textarea id="chat-input" maxlength="2000" placeholder="Escreve a tua mensagem" aria-label="Mensagem" required></textarea><button class="primary-button" type="submit">Enviar</button></form><p id="chat-status" class="chat-status" role="status" aria-live="polite"></p></section></div>
         </section>
 
         <section class="view" id="view-conta" data-view-panel="conta" aria-labelledby="titulo-conta" hidden>
@@ -367,6 +393,16 @@
             </form>
             <p id="auth-user" class="form-help"></p>
           </section>
+          <form id="profile-form" class="profile-form" hidden>
+            <h2>O meu perfil público</h2>
+            <p class="profile-public-note">O nome, a província, o número e a descrição ficam públicos para quem abrir qualquer um dos teus anúncios. Não coloques e-mail, palavra-passe ou informação privada.</p>
+            <label class="form-field">Nome público<input id="profile-name" maxlength="80" required placeholder="Como queres aparecer"></label>
+            <label class="form-field">Província<select id="profile-province" required><option value="">Escolhe a província</option><option>Bengo</option><option>Benguela</option><option>Bié</option><option>Cabinda</option><option>Cuando</option><option>Cuanza Norte</option><option>Cuanza Sul</option><option>Cubango</option><option>Cunene</option><option>Huambo</option><option>Huíla</option><option>Icolo e Bengo</option><option>Luanda</option><option>Lunda Norte</option><option>Lunda Sul</option><option>Malanje</option><option>Moxico</option><option>Moxico Leste</option><option>Namibe</option><option>Uíge</option><option>Zaire</option></select></label>
+            <label class="form-field">Número de contacto<input id="profile-phone" type="tel" maxlength="30" inputmode="tel" placeholder="Ex.: +244 9XX XXX XXX" required></label>
+            <label class="form-field">Descrição<textarea id="profile-description" maxlength="500" placeholder="Conta um pouco sobre ti ou sobre o que vendes" required></textarea></label>
+            <div class="form-actions profile-form-actions"><button class="primary-button" type="submit">Guardar perfil</button></div>
+            <p id="profile-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
           <div class="my-listings-heading"><h2>Meus anúncios</h2><span id="my-listings-count">0 anúncios</span></div>
           <div id="my-listings" aria-live="polite"></div>
           <p class="session-note"><strong>Nota:</strong> anúncios publicados com conta ficam na base de dados. As fotos ainda não são enviadas para armazenamento online.</p>
@@ -376,9 +412,9 @@
           <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Sobre o mercado</p><h1 id="titulo-definicoes">Como funciona</h1><p class="intro">Informações rápidas sobre esta versão do Mercado Angola.</p></div>
           <div class="settings-panel">
             <article class="settings-card" aria-labelledby="appearance-title"><h2 id="appearance-title">Aparência</h2><p>Escolhe o tema que preferes para o aplicativo.</p><div class="theme-options" role="group" aria-label="Escolher modo de cor"><button class="theme-choice" id="theme-light" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>Modo claro</button><button class="theme-choice" id="theme-dark" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></svg>Modo escuro</button></div><p class="theme-status" id="theme-status" role="status" aria-live="polite"></p></article>
-            <article class="settings-card"><h2>Explorar produtos</h2><p>Na página inicial podes ver anúncios de demonstração. Em Pesquisar, procura por texto e filtra por categoria, província, moeda e preço.</p></article>
-            <article class="settings-card"><h2>Criar um anúncio</h2><p>Em Publicar, preenche os dados e guarda o anúncio online. O envio e a partilha das fotografias ainda não estão ativos.</p></article>
-            <article class="settings-card"><h2>Mensagens e contas</h2><p>As contas e os anúncios usam Neon Auth e Neon Data API. Conversas e armazenamento de fotografias ainda não estão ligados.</p></article>
+            <article class="settings-card"><h2>Explorar produtos</h2><p>Na página inicial e em Pesquisar aparecem anúncios publicados. Filtra por categoria, província, moeda e preço.</p></article>
+            <article class="settings-card"><h2>Criar um anúncio</h2><p>Em Publicar, preenche os dados e guarda o anúncio online. As fotografias ainda não são guardadas online.</p></article>
+            <article class="settings-card"><h2>Mensagens e contas</h2><p>As contas, anúncios e conversas privadas usam Neon Auth e Neon Data API. As conversas só ficam visíveis ao comprador e ao vendedor.</p></article>
             <article class="settings-card settings-credit-card"><h2>Créditos</h2><p>Aplicativo de mercado online pensado para Angola.</p><p class="settings-credit-name">Criação feita por Adelson VPN</p></article>
           </div>
         </section>
@@ -419,17 +455,7 @@
     const navigationButtons = document.querySelectorAll('[data-view]');
     const viewPanels = document.querySelectorAll('[data-view-panel]');
 
-    // Catálogo fictício para testar apresentação, pesquisa e filtros sem backend.
-    const demoProducts = [
-      { name: 'Telemóvel Android', description: 'Bom estado, desbloqueado e pronto a usar.', category: 'Telemóveis', province: 'Luanda', price: 85000, condition: 'Usado', emoji: '📱', color: '#edf2ff' },
-      { name: 'Mesa de madeira', description: 'Mesa resistente, ideal para sala ou escritório.', category: 'Casa e jardim', province: 'Benguela', price: 42000, condition: 'Usado', emoji: '🪑', color: '#f5eee4' },
-      { name: 'Ténis desportivos', description: 'Confortáveis e leves, sem sinais de uso.', category: 'Moda', province: 'Huíla', price: 28000, condition: 'Novo', emoji: '👟', color: '#f6eee9' },
-      { name: 'Bicicleta urbana', description: 'Bicicleta prática para passeios pela cidade.', category: 'Desporto', province: 'Luanda', price: 97000, condition: 'Usado', emoji: '🚲', color: '#eaf3ec' },
-      { name: 'Auscultadores sem fios', description: 'Som nítido, estojo de carregamento incluído.', category: 'Eletrónica', province: 'Huambo', price: 35000, condition: 'Novo', emoji: '🎧', color: '#efedfa' },
-      { name: 'Mala de viagem', description: 'Mala espaçosa e em ótimo estado para viagens.', category: 'Moda', province: 'Benguela', price: 54000, condition: 'Novo', emoji: '🧳', color: '#f7f0e5' },
-      { name: 'Liquidificador', description: 'Funciona bem, com jarro e tampa incluídos.', category: 'Casa e jardim', province: 'Luanda', price: 31500, condition: 'Usado', emoji: '🥤', color: '#eaf4f1' },
-      { name: 'Bola de futebol', description: 'Bola nova, adequada para treinos e jogos.', category: 'Desporto', province: 'Huíla', price: 18000, condition: 'Novo', emoji: '⚽', color: '#edf4e8' }
-    ];
+    // O catálogo mostra apenas anúncios publicados no Neon. Sem anúncios reais, fica vazio.
 
     const myListings = [];
     let signedInUser = null;
@@ -502,7 +528,7 @@
     });
     
     const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-    const allProducts = () => [...demoProducts, ...myListings];
+    const allProducts = () => [...myListings];
     const formatPrice = (amount, currency = 'Kz') => `${new Intl.NumberFormat('pt-AO').format(amount)} ${escapeHTML(currency)}`;
     const productCard = (product) => {
       const photo = product.images?.[0];
@@ -510,14 +536,16 @@
       <article class="product-card">
         <div class="product-art${photo ? ' has-photo' : ''}" style="--art-bg:${escapeHTML(product.color || '#edf3ed')}" aria-label="Imagem ilustrativa: ${escapeHTML(product.name)}">
           ${photo ? `<img src="${imageURL(photo)}" alt="${escapeHTML(product.name)}">` : ''}
-          <span class="product-tag">${escapeHTML(product.condition)} · ${product.isDemo === false ? 'Anúncio online' : 'Exemplo'}</span>
+          <span class="product-tag">${escapeHTML(product.condition)} · Anúncio online</span>
           <span class="product-emoji" aria-hidden="true">${escapeHTML(product.emoji || '📦')}</span>
         </div>
         <div class="product-info">
           <h3 title="${escapeHTML(product.name)}">${escapeHTML(product.name)}</h3>
-          <p class="product-description">${escapeHTML(product.description || 'Anúncio de demonstração.')}</p>
+          <p class="product-description">${escapeHTML(product.description || '')}</p>
           <p class="product-price">${formatPrice(product.price, product.currency)}</p>
           <div class="product-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>${escapeHTML(product.province)}${product.municipality ? ` · ${escapeHTML(product.municipality)}` : ''} · ${escapeHTML(product.category)}</div>
+          <details class="seller-profile"><summary>Perfil do vendedor · ${escapeHTML(product.profile?.display_name || 'ver perfil')}</summary><div class="seller-profile-body"><strong>${escapeHTML(product.profile?.display_name || 'Vendedor')}</strong>${product.profile?.province ? `<br>Província: ${escapeHTML(product.profile.province)}` : ''}${product.profile?.contact_phone ? `<br>Contacto: ${escapeHTML(product.profile.contact_phone)}` : ''}${product.profile?.description ? `<br>${escapeHTML(product.profile.description)}` : ''}${!product.profile?.province && !product.profile?.contact_phone && !product.profile?.description ? '<br>Este vendedor ainda não completou o perfil.' : ''}</div></details>
+          ${signedInUser && product.owner_id !== signedInUser.id ? `<button class="primary-button message-seller" type="button" data-start-conversation="${escapeHTML(product.id)}">Enviar mensagem</button>` : !signedInUser ? `<button class="secondary-button message-seller" type="button" data-requires-message-login>Entra para enviar mensagem</button>` : ''}
         </div>
       </article>`;
     };
@@ -540,7 +568,7 @@
 
     const listingForm = document.querySelector('#listing-form');
     const listingStatus = document.querySelector('#listing-status');
-    const listingFields = ['name', 'description', 'price', 'currency', 'category', 'condition', 'province', 'municipality', 'phone'];
+    const listingFields = ['name', 'description', 'price', 'currency', 'category', 'condition', 'province', 'municipality'];
     function resetListingForm() {
       listingForm.reset();
       selectedImages = [];
@@ -562,6 +590,11 @@
         showView('conta');
         return;
       }
+      if (!myProfile?.province || !myProfile?.contact_phone || !myProfile?.description) {
+        listingStatus.textContent = 'Completa primeiro o teu perfil público — província, número e descrição — para publicar o anúncio.';
+        showView('conta');
+        return;
+      }
       const listing = {
         id: previous?.id ?? nextListingId++,
         name: String(formData.get('name')).trim(),
@@ -572,14 +605,13 @@
         condition: String(formData.get('condition')),
         province: String(formData.get('province')),
         municipality: String(formData.get('municipality')).trim(),
-        phone: String(formData.get('phone')).trim(),
         images: selectedImages.length ? [...selectedImages] : (previous?.images ? [...previous.images] : []),
         emoji: ({ Telemóveis: '📱', Eletrónica: '🎧', 'Casa e jardim': '🪑', Moda: '👟', Desporto: '⚽', Veículos: '🚗', Imóveis: '🏠', Outros: '📦' })[String(formData.get('category'))] || '📦',
         color: '#eaf3ec',
         isDemo: false
       };
-      if (!listing.name || !listing.description || !listing.phone || !Number.isFinite(listing.price) || listing.price <= 0) {
-        listingStatus.textContent = 'Confirma o nome, a descrição, o telefone e um preço superior a zero.';
+      if (!listing.name || !listing.description || !Number.isFinite(listing.price) || listing.price <= 0) {
+        listingStatus.textContent = 'Confirma o nome, a descrição e um preço superior a zero.';
         return;
       }
       listingStatus.textContent = 'A guardar anúncio online…';
@@ -593,7 +625,6 @@
         product_condition: listing.condition,
         province: listing.province,
         municipality: listing.municipality || null,
-        contact_phone: listing.phone,
         status: 'published',
         published_at: new Date().toISOString()
       };
@@ -632,7 +663,7 @@
         document.querySelector('#listing-id').value = String(item.id);
         selectedImages = [...(item.images || [])];
         renderImagePreviews();
-        const values = { name: item.name, description: item.description, price: item.price, currency: item.currency === 'USD' ? 'USD' : 'Kz', category: item.category, condition: item.condition, province: item.province, municipality: item.municipality, phone: item.phone };
+        const values = { name: item.name, description: item.description, price: item.price, currency: item.currency === 'USD' ? 'USD' : 'Kz', category: item.category, condition: item.condition, province: item.province, municipality: item.municipality };
         listingFields.forEach((field) => { document.querySelector(`#listing-${field}`).value = values[field] ?? ''; });
         document.querySelector('#listing-submit').textContent = 'Guardar alterações';
         document.querySelector('#listing-cancel').hidden = false;
@@ -656,7 +687,44 @@
     renderMyListings();
 
     function mapOnlineListing(row) {
-      return { id: row.id, owner_id: row.owner_id, name: row.title, description: row.description, price: Number(row.price), currency: row.currency_code === 'USD' ? 'USD' : 'Kz', category: row.category, condition: row.product_condition, province: row.province, municipality: row.municipality || '', phone: row.contact_phone, images: [], emoji: '📦', color: '#eaf3ec', isDemo: false };
+      return { id: row.id, owner_id: row.owner_id, name: row.title, description: row.description, price: Number(row.price), currency: row.currency_code === 'USD' ? 'USD' : 'Kz', category: row.category, condition: row.product_condition, province: row.province, municipality: row.municipality || '', images: [], emoji: '📦', color: '#eaf3ec', isDemo: false };
+    }
+    let myProfile = null;
+    const profileForm = document.querySelector('#profile-form');
+    const profileStatus = document.querySelector('#profile-status');
+    async function loadMyProfile() {
+      if (!signedInUser) { myProfile = null; profileForm.hidden = true; return; }
+      const result = await neon.from('market_profiles').select('user_id,display_name,province,contact_phone,description').eq('user_id', signedInUser.id).limit(1);
+      if (result.error) throw result.error;
+      myProfile = result.data?.[0] || null;
+      profileForm.hidden = false;
+      document.querySelector('#profile-name').value = myProfile?.display_name || (signedInUser.name || signedInUser.email.split('@')[0]);
+      document.querySelector('#profile-province').value = myProfile?.province || '';
+      document.querySelector('#profile-phone').value = myProfile?.contact_phone || '';
+      document.querySelector('#profile-description').value = myProfile?.description || '';
+    }
+    profileForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!signedInUser) return;
+      const payload = { user_id:signedInUser.id, display_name:document.querySelector('#profile-name').value.trim(), province:document.querySelector('#profile-province').value, contact_phone:document.querySelector('#profile-phone').value.trim(), description:document.querySelector('#profile-description').value.trim(), updated_at:new Date().toISOString() };
+      if (payload.display_name.length < 2) { profileStatus.textContent = 'O nome público precisa ter pelo menos 2 caracteres.'; return; }
+      if (!payload.province || !payload.contact_phone || !payload.description) { profileStatus.textContent = 'Preenche o nome, a província, o número e a descrição para guardar o perfil público.'; return; }
+      profileStatus.textContent = 'A guardar o perfil…';
+      let result;
+      if (myProfile) result = await neon.from('market_profiles').update(payload).eq('user_id', signedInUser.id).select().single();
+      else result = await neon.from('market_profiles').insert(payload).select().single();
+      if (result.error) { console.error('Erro ao guardar perfil:',result.error); profileStatus.textContent = 'Não consegui guardar o perfil. Confirma a ligação e tenta novamente.'; return; }
+      myProfile = result.data;
+      profileStatus.textContent = 'Perfil guardado. Os dados públicos aparecem nos teus anúncios.';
+      await refreshOnlineListings();
+    });
+    async function refreshPublicSellerProfiles(listings) {
+      const ids = [...new Set(listings.map((listing) => listing.owner_id).filter(Boolean))];
+      if (!ids.length) return;
+      const result = await neon.from('market_profiles').select('user_id,display_name,province,contact_phone,description').in('user_id', ids);
+      if (result.error) throw result.error;
+      const profiles = new Map((result.data || []).map((profile) => [profile.user_id, profile]));
+      listings.forEach((listing) => { listing.profile = profiles.get(listing.owner_id) || null; });
     }
     async function refreshOnlineListings() {
       if (signedInUser) {
@@ -664,13 +732,15 @@
         if (profileError) throw profileError;
         if (!profile?.length) {
         const displayName = (signedInUser.name || signedInUser.email.split('@')[0]).trim().slice(0, 80);
-        const { error } = await neon.from('market_profiles').insert({ user_id: signedInUser.id, display_name: displayName.length >= 2 ? displayName : 'Utilizador' });
+        const { error } = await neon.from('market_profiles').insert({ user_id: signedInUser.id, display_name: displayName.length >= 2 ? displayName : 'Utilizador', province:'', contact_phone:'', description:'' });
         if (error) throw error;
         }
       }
       const { data, error } = await neon.from('market_listings').select('*').eq('status', 'published').order('published_at', { ascending: false }).limit(100);
       if (error) throw error;
       myListings.splice(0, myListings.length, ...(data || []).map(mapOnlineListing));
+      await refreshPublicSellerProfiles(myListings);
+      if (signedInUser) await loadMyProfile();
       renderMyListings(); renderHomeProducts(); refreshFilterOptions(); renderProducts();
     }
 
@@ -681,6 +751,7 @@
     const authSignout = document.querySelector('#auth-signout');
     function paintAuth(user) {
       signedInUser = user || null;
+      paintMessagesAccess();
       document.querySelector('#auth-user').textContent = user ? `Sessão iniciada: ${user.email}` : 'Ainda não entraste.';
       document.querySelector('#auth-name').hidden = Boolean(user);
       document.querySelector('#auth-email').disabled = Boolean(user);
@@ -689,10 +760,17 @@
       authSubmit.hidden = Boolean(user);
       authSignup.hidden = Boolean(user);
       authSignout.hidden = !user;
-      if (user) refreshOnlineListings().catch((error) => { console.error(error); authStatus.textContent = 'Sessão iniciada, mas não consegui carregar os anúncios.'; });
+      if (user) { refreshOnlineListings().catch((error) => { console.error(error); authStatus.textContent = 'Sessão iniciada, mas não consegui carregar os anúncios.'; }); if (!document.querySelector('#view-mensagens').hidden) syncMessageView(); }
+    }
+    function isSupportedWebOrigin() {
+      return location.protocol === 'https:' || location.protocol === 'http:';
+    }
+    function explainOriginRequirement() {
+      authStatus.textContent = 'Este ficheiro foi aberto no visualizador de downloads do Android (content://). O Neon não aceita cadastro a partir daí. Abre o aplicativo num endereço web: localhost para teste ou o site hospedado.';
     }
     authForm.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (!isSupportedWebOrigin()) { explainOriginRequirement(); return; }
       authStatus.textContent = 'A entrar…';
       try {
         const { data } = await neon.auth.signIn.email({ email: document.querySelector('#auth-email').value.trim(), password: document.querySelector('#auth-password').value });
@@ -700,6 +778,7 @@
       } catch (error) { console.error('Erro de autenticação:', error); authStatus.textContent = error?.status === 403 || error?.statusCode === 403 ? 'O Neon recusou a origem deste aplicativo (403). Abre-o num endereço http://localhost:8000 ou no domínio autorizado; não é indicação de e-mail já usado.' : 'Não consegui entrar. Confirma o e-mail e a palavra-passe e tenta novamente.'; }
     });
     authSignup.addEventListener('click', async () => {
+      if (!isSupportedWebOrigin()) { explainOriginRequirement(); return; }
       const email = document.querySelector('#auth-email').value.trim();
       const password = document.querySelector('#auth-password').value;
       const name = document.querySelector('#auth-name').value.trim();
@@ -708,14 +787,136 @@
       try {
         const { data } = await neon.auth.signUp.email({ email, password, name });
         paintAuth(data.user); authStatus.textContent = 'Conta criada. Já podes publicar anúncios.';
-      } catch (error) { console.error('Erro de cadastro:', error); authStatus.textContent = error?.status === 403 || error?.statusCode === 403 ? 'O Neon recusou a origem deste aplicativo (403). Abre-o num endereço http://localhost:8000 ou no domínio autorizado; isto não significa que o e-mail já foi usado.' : 'Não consegui criar a conta. Confirma os dados e tenta novamente.'; }
+      } catch (error) { console.error('Erro de cadastro:', error); authStatus.textContent = error?.status === 403 || error?.statusCode === 403 || error?.code === 'INVALID_ORIGIN' || error?.code === 'MISSING_OR_NULL_ORIGIN' ? 'O Neon recusou a origem deste aplicativo (403). Abre-o num endereço http://localhost ou no domínio autorizado; não é indicação de e-mail já usado.' : 'Não consegui criar a conta. Confirma os dados e tenta novamente.'; }
     });
     authSignout.addEventListener('click', async () => {
       await neon.auth.signOut();
       signedInUser = null; myListings.splice(0); renderMyListings(); renderHomeProducts(); renderProducts();
-      paintAuth(null); authStatus.textContent = 'Sessão terminada.'; refreshOnlineListings().catch((error) => console.error('Anúncios online:', error));
+      paintAuth(null); await loadMyProfile(); authStatus.textContent = 'Sessão terminada.'; syncMessageView(); refreshOnlineListings().catch((error) => console.error('Anúncios online:', error));
     });
     neon.auth.getSession().then(async ({ data }) => { paintAuth(data?.user || null); try { if (!data?.user) await refreshOnlineListings(); } catch (error) { console.error('Anúncios online:', error); document.querySelector('#auth-status').textContent = 'Não consegui carregar os anúncios agora. Verifica a ligação à internet.'; } }).catch((error) => console.error('Auth session:', error));
+
+    const messagesSignin = document.querySelector('#messages-signin');
+    const messagesLayout = document.querySelector('#messages-layout');
+    const conversationList = document.querySelector('#conversation-list');
+    const chatHeading = document.querySelector('#chat-heading');
+    const chatMessages = document.querySelector('#chat-messages');
+    const chatCompose = document.querySelector('#chat-compose');
+    const chatInput = document.querySelector('#chat-input');
+    const chatStatus = document.querySelector('#chat-status');
+    let conversations = [];
+    let activeConversation = null;
+    let messageRefreshTimer = null;
+    const escapeAttr = escapeHTML;
+    function paintMessagesAccess() {
+      const allowed = Boolean(signedInUser);
+      messagesSignin.hidden = allowed;
+      messagesLayout.hidden = !allowed;
+      if (!allowed) { conversations = []; activeConversation = null; }
+    }
+    function conversationLabel(conversation) {
+      const isSeller = conversation.seller_id === signedInUser?.id;
+      return `${conversation.listing_title || 'Anúncio'} · ${isSeller ? 'Comprador interessado' : 'Vendedor'}`;
+    }
+    async function loadConversations() {
+      if (!signedInUser) { paintMessagesAccess(); return; }
+      const [asBuyer, asSeller] = await Promise.all([
+        neon.from('market_conversations').select('*').eq('buyer_id', signedInUser.id).order('updated_at', { ascending: false }).limit(100),
+        neon.from('market_conversations').select('*').eq('seller_id', signedInUser.id).order('updated_at', { ascending: false }).limit(100)
+      ]);
+      if (asBuyer.error) throw asBuyer.error;
+      if (asSeller.error) throw asSeller.error;
+      const merged = new Map();
+      [...(asBuyer.data || []), ...(asSeller.data || [])].forEach((row) => merged.set(row.id, row));
+      conversations = [...merged.values()].sort((a,b) => new Date(b.updated_at)-new Date(a.updated_at));
+      renderConversationList();
+      if (activeConversation && conversations.some((c) => c.id === activeConversation.id)) {
+        activeConversation = conversations.find((c) => c.id === activeConversation.id);
+        await loadMessages(activeConversation.id);
+      } else if (activeConversation) {
+        activeConversation = null;
+        chatHeading.textContent = 'Escolhe uma conversa';
+        chatMessages.innerHTML = '<div class="empty-state">Seleciona uma conversa ou inicia uma através de um anúncio.</div>';
+        chatCompose.hidden = true;
+      }
+    }
+    function renderConversationList() {
+      conversationList.innerHTML = conversations.length ? conversations.map((c) => `<button class="conversation-item" type="button" data-open-conversation="${escapeAttr(c.id)}" aria-current="${activeConversation?.id === c.id}"><strong>${escapeHTML(c.listing_title || 'Anúncio')}</strong><span>${c.seller_id === signedInUser.id ? 'Comprador interessado' : 'Vendedor'} · abrir conversa</span></button>`).join('') : '<div class="empty-state">Ainda não tens conversas. Abre um anúncio e toca em “Enviar mensagem”.</div>';
+    }
+    async function loadMessages(conversationId) {
+      const result = await neon.from('market_messages').select('*').eq('conversation_id', conversationId).order('created_at', { ascending: true }).limit(200);
+      if (result.error) throw result.error;
+      chatMessages.innerHTML = result.data?.length ? result.data.map((m) => `<div class="chat-bubble${m.sender_id === signedInUser.id ? ' mine' : ''}">${escapeHTML(m.body)}<time>${new Date(m.created_at).toLocaleString('pt-AO', { dateStyle:'short', timeStyle:'short' })}</time></div>`).join('') : '<div class="empty-state">Esta conversa começou agora. Envia a primeira mensagem.</div>';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    async function openConversation(conversation) {
+      activeConversation = conversation;
+      chatHeading.textContent = conversationLabel(conversation);
+      chatCompose.hidden = false;
+      chatStatus.textContent = '';
+      renderConversationList();
+      await loadMessages(conversation.id);
+    }
+    async function startConversation(listingId) {
+      if (!signedInUser) { showView('conta'); return; }
+      const listing = myListings.find((item) => String(item.id) === String(listingId));
+      if (!listing || listing.owner_id === signedInUser.id) return;
+      chatStatus.textContent = 'A abrir conversa…';
+      try {
+        const existing = await neon.from('market_conversations').select('*').eq('listing_id', listing.id).eq('buyer_id', signedInUser.id).limit(1);
+        if (existing.error) throw existing.error;
+        let conversation = existing.data?.[0];
+        if (!conversation) {
+          const created = await neon.from('market_conversations').insert({ listing_id: listing.id, listing_title: listing.name, buyer_id: signedInUser.id, seller_id: listing.owner_id }).select().single();
+          if (created.error) {
+            // If a second click created the same buyer/listing thread, read the winner.
+            const retry = await neon.from('market_conversations').select('*').eq('listing_id', listing.id).eq('buyer_id', signedInUser.id).limit(1);
+            if (retry.error || !retry.data?.[0]) throw created.error;
+            conversation = retry.data[0];
+          } else conversation = created.data;
+        }
+        await loadConversations();
+        activeConversation = conversations.find((c) => c.id === conversation.id) || conversation;
+        await openConversation(activeConversation);
+        showView('mensagens');
+        chatInput.focus();
+      } catch (error) { console.error('Não consegui iniciar conversa:', error); chatStatus.textContent = 'Não consegui abrir a conversa. Entra novamente e tenta outra vez.'; }
+    }
+    document.querySelectorAll('#home-products, #search-products').forEach((container) => container.addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-start-conversation]');
+      if (button) { await startConversation(button.dataset.startConversation); return; }
+      if (event.target.closest('[data-requires-message-login]')) showView('conta');
+    }));
+    conversationList.addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-open-conversation]');
+      if (!button) return;
+      const conversation = conversations.find((c) => c.id === button.dataset.openConversation);
+      if (conversation) try { await openConversation(conversation); } catch (error) { console.error(error); chatStatus.textContent = 'Não consegui carregar as mensagens.'; }
+    });
+    chatCompose.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!signedInUser || !activeConversation) return;
+      const body = chatInput.value.trim();
+      if (!body) return;
+      chatStatus.textContent = 'A enviar…';
+      const sent = await neon.from('market_messages').insert({ conversation_id: activeConversation.id, sender_id: signedInUser.id, body }).select().single();
+      if (sent.error) { console.error('Falha ao enviar mensagem:', sent.error); chatStatus.textContent = 'Não consegui enviar. Verifica a ligação e tenta novamente.'; return; }
+      const bumped = await neon.from('market_conversations').update({ updated_at: new Date().toISOString() }).eq('id', activeConversation.id);
+      if (bumped.error) console.error('Não consegui atualizar a conversa:', bumped.error);
+      chatInput.value = '';
+      chatStatus.textContent = '';
+      await loadConversations();
+      await loadMessages(activeConversation.id);
+    });
+    function stopMessageRefresh() { if (messageRefreshTimer) clearInterval(messageRefreshTimer); messageRefreshTimer = null; }
+    function syncMessageView() {
+      paintMessagesAccess();
+      stopMessageRefresh();
+      if (signedInUser && !document.querySelector('#view-mensagens').hidden) {
+        loadConversations().catch((error) => { console.error('Falha ao carregar conversas:', error); chatStatus.textContent = 'Não consegui carregar as conversas.'; });
+        messageRefreshTimer = setInterval(() => loadConversations().catch((error) => console.error('Atualização das conversas:', error)), 7000);
+      }
+    }
 
     const categoryFilter = document.querySelector('#filter-category');
     const provinceFilter = document.querySelector('#filter-province');
@@ -753,13 +954,13 @@
           && (min === null || product.price >= min)
           && (max === null || product.price <= max);
       });
-      const cards = matches.length ? matches.map(productCard).join('') : '<div class="empty-state">Não encontrei exemplos com estes critérios. Experimenta mudar ou limpar os filtros.</div>';
+      const cards = matches.length ? matches.map(productCard).join('') : '<div class="empty-state">Ainda não há anúncios publicados com estes critérios. Sê o primeiro a publicar um anúncio real.</div>';
       searchProducts.innerHTML = cards;
-      resultCount.innerHTML = `<strong>${matches.length}</strong> ${matches.length === 1 ? 'exemplo encontrado' : 'exemplos encontrados'}`;
+      resultCount.innerHTML = `<strong>${matches.length}</strong> ${matches.length === 1 ? 'anúncio encontrado' : 'anúncios encontrados'}`;
     }
 
     function renderHomeProducts() {
-      homeProducts.innerHTML = [...myListings, ...demoProducts].slice(0, 6).map(productCard).join('');
+      homeProducts.innerHTML = myListings.slice(0, 6).map(productCard).join('') || '<div class="empty-state">Ainda não há anúncios publicados. Sê o primeiro a publicar um anúncio real.</div>';
     }
     renderHomeProducts();
     [searchQuery, categoryFilter, provinceFilter, currencyFilter, minPrice, maxPrice].forEach((control) => {
@@ -804,6 +1005,7 @@
           heading.focus({ preventScroll: false });
         }
       }
+      if (typeof syncMessageView === 'function') syncMessageView();
     }
 
     navigationButtons.forEach((button) => {
