@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Mercado Angola: anúncios online com contas e base de dados Neon.">
+  <title>Mercado Angola — mercado online</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17221d;
+      --muted: #718078;
+      --green: #16734b;
+      --green-dark: #105b3b;
+      --green-soft: #e8f3ec;
+      --canvas: #f7f8f5;
+      --paper: #ffffff;
+      --line: #e5eae6;
+      --orange: #f1a33b;
+      --shadow: 0 12px 36px rgba(28, 51, 39, .07);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-width: 320px; color: var(--ink); background: var(--canvas); }
+    button { font: inherit; }
+    .app-shell { min-height: 100vh; }
+    .app-shell[hidden] { display:none !important; }
+    .splash-screen { position:fixed; z-index:1000; inset:0; min-height:100vh; min-height:100svh; display:grid; place-items:center; overflow-y:auto; padding:28px 20px; background:radial-gradient(circle at 50% 38%, #ffffff 0, #f1f7f1 48%, #e7f0e8 100%); }
+    .splash-screen[hidden] { display:none !important; }
+    .app-shell:not([hidden]) { display:block; }
+    body.splash-open { overflow:hidden; }
+    body.splash-open .app-shell { visibility:hidden; pointer-events:none; }
+    body.splash-open .splash-screen { visibility:visible; pointer-events:auto; }
+    .splash-content { width:min(100%, 430px); display:grid; justify-items:center; text-align:center; }
+    .splash-logo { display:grid; place-items:center; width:96px; height:96px; margin-bottom:24px; color:#fff; background:var(--green); border-radius:30px; box-shadow:0 18px 42px rgba(22,115,75,.22); }
+    .splash-logo svg { width:52px; height:52px; }
+    .splash-title { margin:0; color:var(--ink); font-size:clamp(32px,8vw,48px); line-height:1.05; letter-spacing:-1.8px; }
+    .splash-title span { color:var(--green); }
+    .splash-tagline { margin:14px 0 28px; color:var(--muted); font-size:15px; line-height:1.6; }
+    .splash-enter { min-height:50px; padding:0 26px; color:#fff; background:var(--green); border:0; border-radius:14px; box-shadow:0 8px 20px rgba(22,115,75,.18); font:inherit; font-size:14px; font-weight:800; cursor:pointer; transition:background .16s ease, transform .16s ease; }
+    .splash-enter:hover { background:var(--green-dark); transform:translateY(-1px); }
+    .splash-enter:focus-visible { outline:3px solid #93c9a9; outline-offset:4px; }
+    @media (max-width: 420px) { .splash-logo { width:82px; height:82px; border-radius:25px; } .splash-logo svg { width:44px; height:44px; } .splash-tagline { font-size:14px; } }
+    @media (prefers-reduced-motion: reduce) { .splash-enter { transition:none; } }
+    .topbar {
+      position: sticky; top: 0; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      min-height: 76px; padding: 0 max(24px, calc((100vw - 1160px) / 2));
+      background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: white; background: var(--green); }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -.45px; }
+    .brand-name span { color: var(--green); }
+    .topbar-location { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .topbar-location svg { width: 17px; height: 17px; color: var(--green); }
+    .topbar-actions { display:flex; align-items:center; gap:14px; }
+    .settings-trigger { display:grid; place-items:center; width:42px; height:42px; min-height:42px; padding:0; color:#536158; background:#f4f7f4; border:1px solid var(--line); border-radius:13px; cursor:pointer; }
+    .settings-trigger svg { width:20px; height:20px; }
+    .settings-trigger:hover { color:var(--green-dark); background:var(--green-soft); }
+    .settings-panel { display:grid; gap:14px; padding-bottom:16px; }
+    .settings-credit-card { order:-1; border-color:#cfe0d3; background:linear-gradient(135deg,#ffffff,#f1f7f1); }
+    .settings-credit-name { display:inline-flex; margin-top:8px; padding:9px 12px; color:var(--green-dark)!important; background:var(--green-soft); border-radius:11px; font-size:14px!important; font-weight:850; }
+    .theme-options { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .theme-choice { display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:0 14px; color:var(--ink); background:var(--canvas); border:1px solid var(--line); border-radius:12px; font:inherit; font-size:13px; font-weight:750; cursor:pointer; }
+    .theme-choice[aria-pressed="true"] { color:var(--green-dark); background:var(--green-soft); border-color:#a9cdb2; }
+    .theme-choice svg { width:18px; height:18px; }
+    .theme-status { min-height:1.4em; margin-top:12px!important; color:var(--muted); font-size:12px!important; }
+    html[data-theme="dark"] { color-scheme:dark; --ink:#edf3ef; --muted:#a8b6ad; --green:#49b27a; --green-dark:#8bd1a7; --green-soft:#20392c; --canvas:#111714; --paper:#1b2420; --line:#303c35; --orange:#f1b65d; --shadow:0 12px 36px rgba(0,0,0,.24); }
+    html[data-theme="dark"] body { background:var(--canvas); color:var(--ink); }
+    html[data-theme="dark"] .topbar, html[data-theme="dark"] .mobile-nav { background:rgba(27,36,32,.96); border-color:var(--line); }
+    html[data-theme="dark"] .sidebar-note, html[data-theme="dark"] .welcome-panel, html[data-theme="dark"] .product-card, html[data-theme="dark"] .search-box, html[data-theme="dark"] .filter-control select, html[data-theme="dark"] .filter-control input, html[data-theme="dark"] .listing-form, html[data-theme="dark"] .form-field input, html[data-theme="dark"] .form-field select, html[data-theme="dark"] .form-field textarea, html[data-theme="dark"] .settings-card, html[data-theme="dark"] .listing-card, html[data-theme="dark"] .empty-state { background:var(--paper); border-color:var(--line); }
+    html[data-theme="dark"] .coming-card, html[data-theme="dark"] .session-note, html[data-theme="dark"] .image-picker { background:#202a24; border-color:#39493f; }
+    html[data-theme="dark"] .welcome-panel::after { background:#26382d; }
+    html[data-theme="dark"] .nav-item:hover, html[data-theme="dark"] .settings-trigger:hover { background:#26382d; }
+    html[data-theme="dark"] .nav-item[aria-current="page"], html[data-theme="dark"] .theme-choice[aria-pressed="true"] { color:#a5dfb8; background:#20392c; }
+    html[data-theme="dark"] .settings-trigger, html[data-theme="dark"] .theme-choice, html[data-theme="dark"] .secondary-button, html[data-theme="dark"] .text-button { color:var(--ink); background:#202a24; border-color:var(--line); }
+    html[data-theme="dark"] .settings-credit-card { background:linear-gradient(135deg,#1b2420,#20392c); }
+    html[data-theme="dark"] .settings-credit-name { color:#a5dfb8!important; background:#294733; }
+    html[data-theme="dark"] .product-description, html[data-theme="dark"] .form-field, html[data-theme="dark"] .filter-control { color:#c0cbc3; }
+    html[data-theme="dark"] .product-tag { color:#243128; background:rgba(255,255,255,.9); }
+    html[data-theme="dark"] .image-preview { background:#27332c; }
+    html[data-theme="dark"] .image-preview-grid img, html[data-theme="dark"] .listing-thumb { border-color:var(--line); }
+    html[data-theme="dark"] .splash-screen { background:radial-gradient(circle at 50% 38%, #25342a 0, #18231c 52%, #111714 100%); }
+    html[data-theme="dark"] .splash-logo { box-shadow:0 18px 42px rgba(0,0,0,.3); }
+    html[data-theme="dark"] meta[name="theme-color"] { color-scheme:dark; }
+      @media (max-width:760px) { .settings-panel { padding-bottom:150px; } }
+    .settings-card { padding:20px; background:var(--paper); border:1px solid var(--line); border-radius:17px; box-shadow:0 5px 18px rgba(28,51,39,.04); }
+    .settings-card h2 { margin:0 0 9px; font-size:17px; letter-spacing:-.25px; }
+    .settings-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+    .settings-credit { margin-top:8px!important; color:var(--green-dark)!important; font-weight:800; }
+    .layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 44px; width: min(1160px, calc(100% - 48px)); margin: 38px auto 80px; }
+    .sidebar { align-self: start; position: sticky; top: 106px; }
+    .sidebar-label { margin: 0 0 12px 12px; color: #98a39c; font-size: 11px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 6px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 13px; width: 100%; min-height: 48px; padding: 0 14px;
+      color: #647168; background: transparent; border: 0; border-radius: 13px; cursor: pointer; text-align: left;
+      font-weight: 650; transition: color .16s ease, background .16s ease, transform .16s ease;
+    }
+    .nav-item:hover { color: var(--green-dark); background: #eef4ef; }
+    .nav-item:active { transform: scale(.985); }
+    .nav-item[aria-current="page"] { color: var(--green-dark); background: var(--green-soft); }
+    .nav-item svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    .nav-item .nav-plus { display: grid; place-items: center; width: 21px; height: 21px; color: white; background: var(--green); border-radius: 7px; }
+    .nav-item .nav-plus svg { width: 15px; height: 15px; }
+    .sidebar-note { margin-top: 34px; padding: 17px; border: 1px solid var(--line); border-radius: 16px; color: var(--muted); background: rgba(255,255,255,.68); font-size: 12px; line-height: 1.55; }
+    .sidebar-note strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 13px; }
+    main { min-width: 0; }
+    .view { display: none; animation: appear .2s ease-out; }
+    .view.is-active { display: block; }
+    @keyframes appear { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 13px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .75px; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+    h1 { margin: 0; max-width: 680px; font-size: clamp(30px, 5vw, 45px); line-height: 1.1; letter-spacing: -1.6px; }
+    .intro { max-width: 610px; margin: 15px 0 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .welcome-panel {
+      position: relative; overflow: hidden; margin-top: 30px; padding: clamp(24px, 5vw, 38px);
+      background: var(--paper); border: 1px solid var(--line); border-radius: 23px; box-shadow: var(--shadow);
+    }
+    .welcome-panel::after { content: ""; position: absolute; top: -78px; right: -48px; width: 210px; height: 210px; border-radius: 50%; background: #f0f6ef; }
+    .welcome-content { position: relative; z-index: 1; max-width: 510px; }
+    .welcome-icon { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 20px; border-radius: 17px; color: var(--green); background: var(--green-soft); }
+    .welcome-icon svg { width: 27px; height: 27px; }
+    .welcome-panel h2 { margin: 0; font-size: 22px; letter-spacing: -.5px; }
+    .welcome-panel p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .stage-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 11px; color: #647168; background: #f5f7f5; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-weight: 750; }
+    .stage-chip span { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+    .section-heading { margin: 32px 0 14px; font-size: 16px; letter-spacing: -.2px; }
+    .catalog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0 14px; }
+    .catalog-toolbar .section-heading { margin: 0; }
+    .text-button { padding: 8px 11px; color: var(--green-dark); background: transparent; border: 1px solid #cfe0d3; border-radius: 10px; font-size: 12px; font-weight: 750; cursor: pointer; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .product-card { overflow: hidden; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 5px 18px rgba(28,51,39,.04); }
+    .product-art { display: grid; place-items: center; position: relative; min-height: 142px; background: var(--art-bg, #edf3ed); }
+    .product-art .product-emoji { font-size: 52px; filter: drop-shadow(0 8px 8px rgba(24,45,33,.12)); }
+    .product-tag { position: absolute; top: 10px; left: 10px; padding: 5px 8px; color: #44534a; background: rgba(255,255,255,.88); border-radius: 999px; font-size: 10px; font-weight: 750; }
+    .product-info { padding: 13px; }
+    .product-info h3 { overflow: hidden; margin: 0; font-size: 14px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+    .product-description { display:-webkit-box; overflow:hidden; min-height:2.8em; margin:7px 0 0; color:#69766e; font-size:11px; line-height:1.4; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+    .product-price { margin: 8px 0 5px; color: var(--green-dark); font-size: 17px; font-weight: 850; letter-spacing: -.3px; }
+    .product-meta { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
+    .product-meta svg { width: 13px; height: 13px; flex: 0 0 auto; }
+    .search-box { display: flex; align-items: center; gap: 10px; margin: 22px 0 14px; padding: 0 15px; min-height: 52px; background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 5px 18px rgba(28,51,39,.04); }
+    .search-box svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--green); }
+    .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: 14px; }
+    .search-box input::placeholder { color: #98a39c; }
+    .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 23px; }
+    .filter-control { display: grid; gap: 6px; min-width: 0; color: #69766e; font-size: 11px; font-weight: 750; }
+    .filter-control select, .filter-control input { width: 100%; min-height: 42px; padding: 0 10px; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 11px; font: inherit; font-size: 12px; }
+    .results-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+    .results-line strong { color: var(--ink); }
+    .empty-state { grid-column: 1 / -1; padding: 28px 18px; color: var(--muted); background: white; border: 1px dashed #cfd9d1; border-radius: 16px; text-align: center; font-size: 14px; line-height: 1.6; }
+    .listing-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; padding: clamp(20px, 4vw, 30px); background: white; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    .form-field { display: grid; gap: 7px; min-width: 0; color: #536158; font-size: 12px; font-weight: 750; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 44px; padding: 11px 12px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 11px; font: inherit; font-size: 14px; font-weight: 450; }
+    .form-field textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: #9aa59e; }
+    .form-help { color: var(--muted); font-size: 11px; font-weight: 450; line-height: 1.5; }
+    .image-picker { display:grid; gap:12px; padding:15px; background:#f8faf8; border:1px dashed #b9cbbd; border-radius:14px; }
+    .image-picker label { display:grid; gap:6px; color:#536158; font-size:12px; font-weight:750; }
+    .image-picker input[type="file"] { max-width:100%; color:var(--muted); font:inherit; font-size:12px; }
+    .image-preview-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:10px; }
+    .image-picker:focus-within { border-color:#93c9a9; box-shadow:0 0 0 3px rgba(147,201,169,.2); }
+    .listing-form [required] + .form-help { color:var(--muted); }
+    button, input, select, textarea { touch-action:manipulation; }
+    button { min-height:44px; }
+    .image-preview button { min-height:27px; }
+    .image-preview { position:relative; overflow:hidden; aspect-ratio:1; background:#e9efea; border:1px solid var(--line); border-radius:12px; }
+    .image-preview img { width:100%; height:100%; object-fit:cover; }
+    .image-preview button { position:absolute; top:5px; right:5px; display:grid; place-items:center; width:27px; height:27px; padding:0; color:white; background:rgba(25,35,29,.82); border:0; border-radius:50%; font-size:17px; cursor:pointer; }
+    .image-preview button:focus-visible { outline-color:#fff; }
+    .product-art.has-photo { overflow:hidden; padding:0; }
+    .product-art.has-photo img { width:100%; height:100%; min-height:inherit; position:absolute; inset:0; object-fit:cover; }
+    .product-art.has-photo .product-emoji { display:none; }
+    .listing-card .listing-thumb { width:54px; height:54px; flex:0 0 auto; object-fit:cover; background:#eff4ef; border-radius:12px; }
+    .listing-card .listing-emoji { display:grid; place-items:center; width:54px; height:54px; flex:0 0 auto; background:#eff4ef; border-radius:12px; font-size:27px; }
+    .image-status { margin:0; color:var(--muted); font-size:11px; line-height:1.5; }
+    .image-status:empty { display:none; }
+    .image-status.error { color:#a33f38; font-weight:700; }
+    .form-actions { display: flex; align-items: center; gap: 10px; grid-column: 1 / -1; margin-top: 3px; }
+    .primary-button, .secondary-button { min-height: 44px; padding: 0 17px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .primary-button { color: #fff; background: var(--green); border: 1px solid var(--green); }
+    .primary-button:hover { background: var(--green-dark); }
+    .secondary-button { color: #526057; background: white; border: 1px solid var(--line); }
+    .form-status { grid-column: 1 / -1; margin: 0; color: var(--green-dark); font-size: 13px; font-weight: 700; }
+    .form-status:empty { display: none; }
+    .my-listings-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin: 30px 0 13px; }
+    .my-listings-heading h2 { margin:0; font-size:17px; }
+    .my-listings-heading span { color:var(--muted); font-size:12px; }
+    .listing-card { display:flex; align-items:center; gap:14px; margin-bottom:10px; padding:14px; background:white; border:1px solid var(--line); border-radius:15px; }
+    .listing-card .product-emoji { display:grid; place-items:center; width:54px; height:54px; flex:0 0 auto; background:#eff4ef; border-radius:12px; font-size:27px; }
+    .listing-card-info { flex:1; min-width:0; }
+    .listing-card-info strong { display:block; overflow:hidden; color:var(--ink); font-size:13px; text-overflow:ellipsis; white-space:nowrap; }
+    .listing-card-info span { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
+    .listing-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; }
+    .listing-actions button { padding:7px 9px; color:var(--green-dark); background:#f4f8f4; border:1px solid #dbe8de; border-radius:9px; font:inherit; font-size:11px; font-weight:750; cursor:pointer; }
+    .listing-actions button.delete-listing { color:#a33f38; background:#fff6f4; border-color:#f0d8d4; }
+    .session-note { margin:16px 0 0; padding:12px 14px; color:#59675f; background:#f4f7f3; border-radius:12px; font-size:11px; line-height:1.55; }
+    .form-error { color:#a33f38; font-size:12px; font-weight:650; }
+    @media (max-width: 760px) { .listing-form { gap:12px; padding:18px; } .listing-card { align-items:flex-start; flex-wrap:wrap; } .listing-actions { width:100%; justify-content:flex-start; padding-left:68px; } .mobile-nav .nav-item { font-size:10px; } }
+      @media (max-width: 360px) { .mobile-nav .nav-item { font-size:9px; } .mobile-nav { padding-right:3px; padding-left:3px; } }
+    @media (max-width: 420px) { .listing-form { grid-template-columns:1fr; } .form-field.full, .form-actions, .form-status { grid-column:auto; } .form-actions { flex-wrap:wrap; } }
+    .demo-note { margin: 18px 0 0; color: #748078; font-size: 11px; line-height: 1.55; }
+    .demo-note strong { color: #59675f; }
+    .coming-card { display: flex; align-items: flex-start; gap: 14px; padding: 19px; background: rgba(255,255,255,.65); border: 1px dashed #cfd9d1; border-radius: 16px; }
+    .coming-card svg { flex: 0 0 auto; width: 20px; height: 20px; color: var(--green); }
+    .coming-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .coming-card strong { color: var(--ink); }
+      @media (max-width: 980px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 760px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .product-art { min-height: 125px; } }
+      @media (max-width: 390px) { .product-grid { gap: 9px; } .product-info { padding: 10px; } .product-info h3 { font-size: 12px; } .product-price { font-size: 15px; } }
+    .view-header { margin-bottom: 23px; }
+    .placeholder-panel { padding: clamp(24px, 4vw, 34px); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    .placeholder-panel .welcome-icon { margin-bottom: 16px; }
+    .placeholder-panel h2 { margin: 0; font-size: 21px; letter-spacing: -.45px; }
+    .placeholder-panel p { max-width: 510px; margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .mobile-nav { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 3px solid #93c9a9; outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .topbar { min-height: 66px; padding: 0 18px; }
+      .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+      .brand-name { font-size: 15px; }
+      .topbar-location { font-size: 12px; }
+      .layout { display: block; width: min(100% - 32px, 580px); margin: 30px auto 104px; }
+      .sidebar { display: none; }
+      .intro { font-size: 14px; }
+      .welcome-panel { margin-top: 23px; border-radius: 19px; }
+      .welcome-panel::after { width: 150px; height: 150px; right: -72px; top: -55px; }
+      .welcome-panel h2 { font-size: 20px; }
+      .mobile-nav {
+        position: fixed; z-index: 10; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(5, 1fr);
+        padding: 8px 7px max(9px, env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); backdrop-filter: blur(14px);
+      }
+      .mobile-nav .nav-item { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 55px; padding: 5px 2px; border-radius: 11px; font-size: 9px; }
+      .mobile-nav .nav-item svg { width: 20px; height: 20px; }
+      .mobile-nav .nav-item .nav-plus { width: 22px; height: 22px; }
+      .mobile-nav .nav-item .nav-plus svg { width: 15px; height: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="splash-open">
+  <section class="splash-screen" id="splash-screen" aria-labelledby="splash-title">
+    <div class="splash-content">
+      <div class="splash-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-1.3 10H4.3L3 10Z"/><path d="m5 10 2-6h10l2 6M8 10v10m8-10v10M3 10c0 1.7 1.1 2.5 2.5 2.5S8 11.7 8 10c0 1.7 1.1 2.5 2.5 2.5S13 11.7 13 10c0 1.7 1.1 2.5 2.5 2.5S18 11.7 18 10c0 1.7 1.1 2.5 2.5 2.5S23 11.7 23 10"/></svg>
+      </div>
+      <h1 class="splash-title" id="splash-title">Mercado <span>Angola</span></h1>
+      <p class="splash-tagline">Compra e vende perto de ti.</p>
+      <button class="splash-enter" id="splash-enter" type="button">Entrar no mercado</button>
+    </div>
+  </section>
+  <div class="app-shell" id="market-app" hidden>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Mercado Angola — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-1.3 10H4.3L3 10Z"/><path d="m5 10 2-6h10l2 6M8 10v10m8-10v10M3 10c0 1.7 1.1 2.5 2.5 2.5S8 11.7 8 10c0 1.7 1.1 2.5 2.5 2.5S13 11.7 13 10c0 1.7 1.1 2.5 2.5 2.5S18 11.7 18 10c0 1.7 1.1 2.5 2.5 2.5S23 11.7 23 10"/></svg>
+        </span>
+        <span class="brand-name">Mercado <span>Angola</span></span>
+      </a>
+      <div class="topbar-actions">
+        <div class="topbar-location" aria-label="Localização: Angola">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Angola</span>
+        </div>
+        <button class="settings-trigger" type="button" data-view="definicoes" aria-label="Abrir definições" title="Definições"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/></svg></button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <p class="sidebar-label">Menu</p>
+        <nav class="nav-list" aria-label="Secções">
+          <button class="nav-item" type="button" data-view="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg>Início</button>
+          <button class="nav-item" type="button" data-view="pesquisar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></svg>Pesquisar</button>
+          <button class="nav-item" type="button" data-view="publicar"><span class="nav-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Publicar anúncio</button>
+          <button class="nav-item" type="button" data-view="mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>Mensagens</button>
+          <button class="nav-item" type="button" data-view="conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Minha conta</button>
+        </nav>
+        <div class="sidebar-note"><strong>Feito para Angola</strong>Uma estrutura inicial, preparada para crescer por etapas.</div>
+      </aside>
+
+      <main id="conteudo-principal" tabindex="-1">
+        <section class="view is-active" id="view-inicio" data-view-panel="inicio" aria-labelledby="titulo-inicio">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>O teu mercado, mais perto</p>
+          <h1 id="titulo-inicio">Compra e vende<br>perto de ti.</h1>
+          <p class="intro">Um espaço simples para encontrar produtos e descobrir o que está à venda em Angola.</p>
+          <div class="welcome-panel">
+            <div class="welcome-content">
+              <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-1.3 10H4.3L3 10Z"/><path d="m5 10 2-6h10l2 6M8 10v10m8-10v10"/></svg></div>
+              <h2>O teu mercado começa aqui</h2>
+              <p>Descobre produtos de demonstração e experimenta a pesquisa por nome, categoria, província e preço.</p>
+              <button class="stage-chip" type="button" data-view="pesquisar"><span></span>Explorar produtos</button>
+            </div>
+          </div>
+          <div class="catalog-toolbar"><h2 class="section-heading">Anúncios de demonstração</h2><button class="text-button" type="button" data-view="pesquisar">Ver pesquisa</button></div>
+          <div class="product-grid" id="home-products" aria-live="polite"></div>
+          <p class="demo-note"><strong>Exemplos fictícios:</strong> estes anúncios e preços servem apenas para demonstrar a interface. Não representam vendedores reais, não foram publicados e não é possível contactar os vendedores.</p>
+          <h2 class="section-heading">Nota sobre esta versão</h2>
+          <div class="coming-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><p><strong>Os anúncios são apenas exemplos locais.</strong> Não ficam disponíveis para outros usuários nem são guardados num serviço online.</p></div>
+        </section>
+
+        <section class="view" id="view-pesquisar" data-view-panel="pesquisar" aria-labelledby="titulo-pesquisar" hidden>
+          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Descobrir produtos</p><h1 id="titulo-pesquisar">Pesquisar</h1><p class="intro">Encontra produtos nos anúncios de demonstração usando a pesquisa e os filtros.</p></div>
+          <label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></svg><span class="sr-only">Pesquisar por nome ou descrição</span><input id="search-query" type="search" placeholder="O que procuras?" autocomplete="off"></label>
+          <div class="filters" aria-label="Filtros de produtos">
+            <label class="filter-control">Categoria<select id="filter-category"><option value="">Todas as categorias</option></select></label>
+            <label class="filter-control">Província<select id="filter-province"><option value="">Todas as províncias</option></select></label>
+            <label class="filter-control">Moeda<select id="filter-currency"><option value="Kz">Kz — Kwanza</option><option value="USD">USD — Dólar</option></select></label>
+            <label class="filter-control">Preço mínimo<input id="filter-min" type="number" min="0" step="1" inputmode="numeric" placeholder="Sem mínimo"></label>
+            <label class="filter-control">Preço máximo<input id="filter-max" type="number" min="0" step="1" inputmode="numeric" placeholder="Sem máximo"></label>
+          </div>
+          <div class="results-line"><span id="result-count" aria-live="polite"></span><button class="text-button" id="clear-filters" type="button">Limpar filtros</button></div>
+          <div class="product-grid" id="search-products" aria-live="polite"></div>
+          <p class="demo-note"><strong>Dados demonstrativos:</strong> os exemplos, localizações e preços são fictícios. Os anúncios publicados aparecem online.</p>
+        </section>
+
+        <section class="view" id="view-publicar" data-view-panel="publicar" aria-labelledby="titulo-publicar" hidden>
+          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Partilhar com a comunidade</p><h1 id="titulo-publicar">Publicar anúncio</h1><p class="intro">Preenche os dados do produto. Anúncio publicado fica disponível online; é preciso entrar na tua conta.</p></div>
+          <form class="listing-form" id="listing-form">
+            <input id="listing-id" type="hidden" value="">
+            <label class="form-field full">Nome do produto<input id="listing-name" name="name" type="text" maxlength="80" placeholder="Ex.: Telemóvel Android" required></label>
+            <label class="form-field full">Descrição<textarea id="listing-description" name="description" maxlength="600" placeholder="Descreve o estado, características e detalhes importantes" required></textarea><span class="form-help">Até 600 caracteres.</span></label>
+            <label class="form-field">Preço<input id="listing-price" name="price" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 85000" required></label>
+            <label class="form-field">Moeda<select id="listing-currency" name="currency" required><option value="Kz">Kz — Kwanza</option><option value="USD">USD — Dólar americano</option></select></label>
+            <label class="form-field">Categoria<select id="listing-category" name="category" required><option value="">Escolhe uma categoria</option><option>Telemóveis</option><option>Eletrónica</option><option>Casa e jardim</option><option>Moda</option><option>Desporto</option><option>Veículos</option><option>Imóveis</option><option>Outros</option></select></label>
+            <label class="form-field">Estado do produto<select id="listing-condition" name="condition" required><option value="">Escolhe o estado</option><option>Novo</option><option>Usado</option></select></label>
+            <label class="form-field">Província<select id="listing-province" name="province" required><option value="">Escolhe a província</option><option>Bengo</option><option>Benguela</option><option>Bié</option><option>Cabinda</option><option>Cuando</option><option>Cuanza Norte</option><option>Cuanza Sul</option><option>Cubango</option><option>Cunene</option><option>Huambo</option><option>Huíla</option><option>Icolo e Bengo</option><option>Luanda</option><option>Lunda Norte</option><option>Lunda Sul</option><option>Malanje</option><option>Moxico</option><option>Moxico Leste</option><option>Namibe</option><option>Uíge</option><option>Zaire</option></select></label>
+            <label class="form-field">Município <span class="form-help">Opcional nesta versão.</span><input id="listing-municipality" name="municipality" type="text" maxlength="60" placeholder="Ex.: Belas"></label>
+            <label class="form-field full">Telefone do vendedor<input id="listing-phone" name="phone" type="tel" maxlength="24" inputmode="tel" placeholder="Ex.: +244 9XX XXX XXX" required></label>
+            <div class="image-picker full">
+              <label for="listing-images">Imagens do produto <span class="form-help">Escolhe até 5 imagens JPG, PNG, WebP ou GIF. Máximo de 5 MB por imagem.</span></label>
+              <input id="listing-images" name="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+              <p class="image-status" id="image-status" role="status" aria-live="polite"></p>
+              <div class="image-preview-grid" id="image-previews" aria-label="Pré-visualização das imagens selecionadas"></div>
+            </div>
+            <div class="form-actions"><button class="primary-button" id="listing-submit" type="submit">Guardar anúncio</button><button class="secondary-button" id="listing-cancel" type="button" hidden>Cancelar edição</button></div>
+            <p class="form-status" id="listing-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="session-note"><strong>Importante:</strong> os anúncios publicados com a tua conta ficam online. As imagens selecionadas ainda ficam apenas nesta sessão e não são partilhadas.</p>
+        </section>
+
+        <section class="view" id="view-mensagens" data-view-panel="mensagens" aria-labelledby="titulo-mensagens" hidden>
+          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Falar com a comunidade</p><h1 id="titulo-mensagens">Mensagens</h1><p class="intro">O ponto de entrada para conversas entre compradores e vendedores.</p></div>
+          <div class="placeholder-panel"><div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></div><h2>Conversas ainda não disponíveis</h2><p>Este ecrã é apenas uma representação visual. Conversas reais ainda não estão ligadas nesta versão.</p></div>
+        </section>
+
+        <section class="view" id="view-conta" data-view-panel="conta" aria-labelledby="titulo-conta" hidden>
+          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>O teu espaço</p><h1 id="titulo-conta">Minha conta</h1><p class="intro">Entra ou cria uma conta para guardar anúncios no Mercado Angola.</p></div>
+          <section class="settings-card" aria-label="Acesso à conta">
+            <form id="auth-form" class="listing-form">
+              <label class="form-field">Nome<input id="auth-name" autocomplete="name" maxlength="80" placeholder="O teu nome"></label>
+              <label class="form-field">E-mail<input id="auth-email" type="email" autocomplete="email" required placeholder="nome@email.com"></label>
+              <label class="form-field">Palavra-passe<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="Mínimo 8 caracteres"></label>
+              <div class="form-actions"><button class="primary-button" id="auth-submit" type="submit">Entrar</button><button class="secondary-button" id="auth-signup" type="button">Criar conta</button><button class="secondary-button" id="auth-signout" type="button" hidden>Sair</button></div>
+              <p class="form-status" id="auth-status" role="status" aria-live="polite"></p>
+            </form>
+            <p id="auth-user" class="form-help"></p>
+          </section>
+          <div class="my-listings-heading"><h2>Meus anúncios</h2><span id="my-listings-count">0 anúncios</span></div>
+          <div id="my-listings" aria-live="polite"></div>
+          <p class="session-note"><strong>Nota:</strong> anúncios publicados com conta ficam na base de dados. As fotos ainda não são enviadas para armazenamento online.</p>
+        </section>
+
+        <section class="view" id="view-definicoes" data-view-panel="definicoes" aria-labelledby="titulo-definicoes" hidden>
+          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Sobre o mercado</p><h1 id="titulo-definicoes">Como funciona</h1><p class="intro">Informações rápidas sobre esta versão do Mercado Angola.</p></div>
+          <div class="settings-panel">
+            <article class="settings-card" aria-labelledby="appearance-title"><h2 id="appearance-title">Aparência</h2><p>Escolhe o tema que preferes para o aplicativo.</p><div class="theme-options" role="group" aria-label="Escolher modo de cor"><button class="theme-choice" id="theme-light" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>Modo claro</button><button class="theme-choice" id="theme-dark" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></svg>Modo escuro</button></div><p class="theme-status" id="theme-status" role="status" aria-live="polite"></p></article>
+            <article class="settings-card"><h2>Explorar produtos</h2><p>Na página inicial podes ver anúncios de demonstração. Em Pesquisar, procura por texto e filtra por categoria, província, moeda e preço.</p></article>
+            <article class="settings-card"><h2>Criar um anúncio</h2><p>Em Publicar, preenche os dados e guarda o anúncio online. O envio e a partilha das fotografias ainda não estão ativos.</p></article>
+            <article class="settings-card"><h2>Mensagens e contas</h2><p>As contas e os anúncios usam Neon Auth e Neon Data API. Conversas e armazenamento de fotografias ainda não estão ligados.</p></article>
+            <article class="settings-card settings-credit-card"><h2>Créditos</h2><p>Aplicativo de mercado online pensado para Angola.</p><p class="settings-credit-name">Criação feita por Adelson VPN</p></article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Navegação principal em dispositivos móveis">
+      <button class="nav-item" type="button" data-view="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg><span>Início</span></button>
+      <button class="nav-item" type="button" data-view="pesquisar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></svg><span>Pesquisar</span></button>
+      <button class="nav-item" type="button" data-view="publicar"><span class="nav-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>Publicar</span></button>
+      <button class="nav-item" type="button" data-view="mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg><span>Mensagens</span></button>
+      <button class="nav-item" type="button" data-view="conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Conta</span></button>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@neon/neon-js@0.10.3';
+    const neon = createClient({
+      auth: { url: 'https://ep-spring-cake-bdq9lg6x.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth', allowAnonymous: true },
+      dataApi: { url: 'https://ep-spring-cake-bdq9lg6x.apirest.c-8.us-east-2.aws.neon.tech/neondb/rest/v1' }
+    });
+    // Navegação e conexão real ao Neon; nenhuma senha de banco fica no HTML.
+    const splashScreen = document.querySelector('#splash-screen');
+    const marketApp = document.querySelector('#market-app');
+    const splashEnter = document.querySelector('#splash-enter');
+    splashEnter.addEventListener('click', () => {
+      splashScreen.hidden = true;
+      marketApp.hidden = false;
+      document.body.classList.remove('splash-open');
+      const homeHeading = document.querySelector('#titulo-inicio');
+      homeHeading.setAttribute('tabindex', '-1');
+      homeHeading.focus({ preventScroll: true });
+    });
+    document.body.classList.add('splash-open');
+    marketApp.hidden = true;
+    splashScreen.hidden = false;
+
+    const navigationButtons = document.querySelectorAll('[data-view]');
+    const viewPanels = document.querySelectorAll('[data-view-panel]');
+
+    // Catálogo fictício para testar apresentação, pesquisa e filtros sem backend.
+    const demoProducts = [
+      { name: 'Telemóvel Android', description: 'Bom estado, desbloqueado e pronto a usar.', category: 'Telemóveis', province: 'Luanda', price: 85000, condition: 'Usado', emoji: '📱', color: '#edf2ff' },
+      { name: 'Mesa de madeira', description: 'Mesa resistente, ideal para sala ou escritório.', category: 'Casa e jardim', province: 'Benguela', price: 42000, condition: 'Usado', emoji: '🪑', color: '#f5eee4' },
+      { name: 'Ténis desportivos', description: 'Confortáveis e leves, sem sinais de uso.', category: 'Moda', province: 'Huíla', price: 28000, condition: 'Novo', emoji: '👟', color: '#f6eee9' },
+      { name: 'Bicicleta urbana', description: 'Bicicleta prática para passeios pela cidade.', category: 'Desporto', province: 'Luanda', price: 97000, condition: 'Usado', emoji: '🚲', color: '#eaf3ec' },
+      { name: 'Auscultadores sem fios', description: 'Som nítido, estojo de carregamento incluído.', category: 'Eletrónica', province: 'Huambo', price: 35000, condition: 'Novo', emoji: '🎧', color: '#efedfa' },
+      { name: 'Mala de viagem', description: 'Mala espaçosa e em ótimo estado para viagens.', category: 'Moda', province: 'Benguela', price: 54000, condition: 'Novo', emoji: '🧳', color: '#f7f0e5' },
+      { name: 'Liquidificador', description: 'Funciona bem, com jarro e tampa incluídos.', category: 'Casa e jardim', province: 'Luanda', price: 31500, condition: 'Usado', emoji: '🥤', color: '#eaf4f1' },
+      { name: 'Bola de futebol', description: 'Bola nova, adequada para treinos e jogos.', category: 'Desporto', province: 'Huíla', price: 18000, condition: 'Novo', emoji: '⚽', color: '#edf4e8' }
+    ];
+
+    const myListings = [];
+    let signedInUser = null;
+    let nextListingId = 1;
+    const MAX_IMAGES = 5;
+    const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+    const allowedImageTypes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+    const imageURLCache = new WeakMap();
+    const activeImageURLs = new Set();
+    function revokeImageURL(file) {
+      const url = imageURLCache.get(file);
+      if (url) { URL.revokeObjectURL(url); activeImageURLs.delete(url); imageURLCache.delete(file); imageURLCacheEntries.delete(file); }
+    }
+    function pruneImageURLs() {
+      const usedFiles = new Set(selectedImages);
+      myListings.forEach((listing) => (listing.images || []).forEach((file) => usedFiles.add(file)));
+      for (const [file, url] of imageURLCacheEntries) {
+        if (!usedFiles.has(file)) revokeImageURL(file);
+      }
+    }
+    const imageURLCacheEntries = new Map();
+    let selectedImages = [];
+    
+    const imageInput = document.querySelector('#listing-images');
+    const imagePreviews = document.querySelector('#image-previews');
+    const imageStatus = document.querySelector('#image-status');
+    function imageURL(file) {
+      if (!imageURLCache.has(file)) {
+        const url = URL.createObjectURL(file);
+        imageURLCache.set(file, url);
+        imageURLCacheEntries.set(file, url);
+        activeImageURLs.add(url);
+      }
+      return imageURLCache.get(file);
+    }
+    window.addEventListener('pagehide', () => {
+      activeImageURLs.forEach((url) => URL.revokeObjectURL(url));
+      activeImageURLs.clear();
+    });
+    function renderImagePreviews() {
+      imagePreviews.innerHTML = selectedImages.map((file, index) => `
+        <div class="image-preview"><img src="${imageURL(file)}" alt="Pré-visualização: ${escapeHTML(file.name)}"><button type="button" data-remove-image="${index}" aria-label="Remover imagem ${index + 1}">×</button></div>`).join('');
+      imageStatus.classList.remove('error');
+      imageStatus.textContent = selectedImages.length ? `${selectedImages.length} de ${MAX_IMAGES} imagem(ns) selecionada(s).` : '';
+    }
+    imageInput.addEventListener('change', () => {
+      const files = [...imageInput.files];
+      const accepted = [];
+      let problem = '';
+      for (const file of files) {
+        if (!allowedImageTypes.has(file.type)) { problem = `${file.name}: formato não suportado.`; continue; }
+        if (file.size > MAX_IMAGE_SIZE) { problem = `${file.name}: excede o limite de 5 MB.`; continue; }
+        if (selectedImages.length + accepted.length >= MAX_IMAGES) { problem = `Podes selecionar no máximo ${MAX_IMAGES} imagens.`; break; }
+        accepted.push(file);
+      }
+      selectedImages.push(...accepted);
+      renderImagePreviews();
+      if (problem) {
+        imageStatus.textContent = problem;
+        imageStatus.classList.add('error');
+      }
+      imageInput.value = '';
+    });
+    imagePreviews.addEventListener('click', (event) => {
+      const removeButton = event.target.closest('[data-remove-image]');
+      if (!removeButton) return;
+      selectedImages.splice(Number(removeButton.dataset.removeImage), 1);
+      renderImagePreviews();
+      pruneImageURLs();
+    });
+    
+    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    const allProducts = () => [...demoProducts, ...myListings];
+    const formatPrice = (amount, currency = 'Kz') => `${new Intl.NumberFormat('pt-AO').format(amount)} ${escapeHTML(currency)}`;
+    const productCard = (product) => {
+      const photo = product.images?.[0];
+      return `
+      <article class="product-card">
+        <div class="product-art${photo ? ' has-photo' : ''}" style="--art-bg:${escapeHTML(product.color || '#edf3ed')}" aria-label="Imagem ilustrativa: ${escapeHTML(product.name)}">
+          ${photo ? `<img src="${imageURL(photo)}" alt="${escapeHTML(product.name)}">` : ''}
+          <span class="product-tag">${escapeHTML(product.condition)} · ${product.isDemo === false ? 'Anúncio online' : 'Exemplo'}</span>
+          <span class="product-emoji" aria-hidden="true">${escapeHTML(product.emoji || '📦')}</span>
+        </div>
+        <div class="product-info">
+          <h3 title="${escapeHTML(product.name)}">${escapeHTML(product.name)}</h3>
+          <p class="product-description">${escapeHTML(product.description || 'Anúncio de demonstração.')}</p>
+          <p class="product-price">${formatPrice(product.price, product.currency)}</p>
+          <div class="product-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>${escapeHTML(product.province)}${product.municipality ? ` · ${escapeHTML(product.municipality)}` : ''} · ${escapeHTML(product.category)}</div>
+        </div>
+      </article>`;
+    };
+
+    function renderMyListings() {
+      const container = document.querySelector('#my-listings');
+      const ownedListings = myListings.filter((item) => item.owner_id === signedInUser?.id);
+      document.querySelector('#my-listings-count').textContent = `${ownedListings.length} ${ownedListings.length === 1 ? 'anúncio' : 'anúncios'}`;
+      if (!ownedListings.length) {
+        container.innerHTML = '<div class="empty-state">Ainda não há anúncios publicados. Usa Publicar anúncio para adicionar o primeiro.</div>'; 
+        return;
+      }
+      container.innerHTML = ownedListings.map((item) => `
+        <article class="listing-card">
+          ${item.images?.[0] ? `<img class="listing-thumb" src="${imageURL(item.images[0])}" alt="Foto de ${escapeHTML(item.name)}">` : `<span class="listing-emoji" aria-hidden="true">${escapeHTML(item.emoji)}</span>`}
+          <div class="listing-card-info"><strong>${escapeHTML(item.name)}</strong><span>${formatPrice(item.price, item.currency)} · ${escapeHTML(item.province)}${item.municipality ? `, ${escapeHTML(item.municipality)}` : ''} · ${escapeHTML(item.condition)}</span></div>
+          ${item.owner_id === signedInUser?.id ? `<div class="listing-actions"><button type="button" data-edit-listing="${item.id}">Editar</button><button class="delete-listing" type="button" data-delete-listing="${item.id}">Eliminar</button></div>` : ''}
+        </article>`).join('');
+    }
+
+    const listingForm = document.querySelector('#listing-form');
+    const listingStatus = document.querySelector('#listing-status');
+    const listingFields = ['name', 'description', 'price', 'currency', 'category', 'condition', 'province', 'municipality', 'phone'];
+    function resetListingForm() {
+      listingForm.reset();
+      selectedImages = [];
+      renderImagePreviews();
+      document.querySelector('#listing-id').value = '';
+      document.querySelector('#listing-submit').textContent = 'Guardar anúncio';
+      document.querySelector('#listing-cancel').hidden = true;
+      listingStatus.textContent = '';
+    }
+
+    listingForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!listingForm.reportValidity()) return;
+      const formData = new FormData(listingForm);
+      const listingId = document.querySelector('#listing-id').value;
+      const previous = listingId ? myListings.find((item) => item.id === listingId) : null;
+      if (!signedInUser) {
+        listingStatus.textContent = 'Entra na tua conta antes de publicar.';
+        showView('conta');
+        return;
+      }
+      const listing = {
+        id: previous?.id ?? nextListingId++,
+        name: String(formData.get('name')).trim(),
+        description: String(formData.get('description')).trim(),
+        price: Number(formData.get('price')),
+        currency: String(formData.get('currency')),
+        category: String(formData.get('category')),
+        condition: String(formData.get('condition')),
+        province: String(formData.get('province')),
+        municipality: String(formData.get('municipality')).trim(),
+        phone: String(formData.get('phone')).trim(),
+        images: selectedImages.length ? [...selectedImages] : (previous?.images ? [...previous.images] : []),
+        emoji: ({ Telemóveis: '📱', Eletrónica: '🎧', 'Casa e jardim': '🪑', Moda: '👟', Desporto: '⚽', Veículos: '🚗', Imóveis: '🏠', Outros: '📦' })[String(formData.get('category'))] || '📦',
+        color: '#eaf3ec',
+        isDemo: false
+      };
+      if (!listing.name || !listing.description || !listing.phone || !Number.isFinite(listing.price) || listing.price <= 0) {
+        listingStatus.textContent = 'Confirma o nome, a descrição, o telefone e um preço superior a zero.';
+        return;
+      }
+      listingStatus.textContent = 'A guardar anúncio online…';
+      const row = {
+        owner_id: signedInUser.id,
+        title: listing.name,
+        description: listing.description,
+        price: listing.price,
+        currency_code: listing.currency === 'USD' ? 'USD' : 'AOA',
+        category: listing.category,
+        product_condition: listing.condition,
+        province: listing.province,
+        municipality: listing.municipality || null,
+        contact_phone: listing.phone,
+        status: 'published',
+        published_at: new Date().toISOString()
+      };
+      try {
+        let result;
+        if (previous) {
+          result = await neon.from('market_listings').update(row).eq('id', previous.id).select().single();
+        } else {
+          result = await neon.from('market_listings').insert(row).select().single();
+        }
+        if (result.error) throw result.error;
+        const saved = { ...listing, id: result.data.id, owner_id: signedInUser.id, isDemo: false, currency: result.data.currency_code === 'USD' ? 'USD' : 'Kz', images: [] };
+        if (previous) Object.assign(previous, saved); else myListings.unshift(saved);
+        listingStatus.textContent = 'Anúncio guardado online. As fotografias ainda não foram enviadas.';
+      } catch (error) {
+        console.error('Falha ao guardar anúncio no Neon:', error);
+        listingStatus.textContent = 'Não foi possível guardar online. Confirma a ligação e tenta novamente.';
+        return;
+      }
+      renderMyListings();
+      renderHomeProducts();
+      refreshFilterOptions();
+      renderProducts();
+      resetListingForm();
+      pruneImageURLs();
+      showView('conta');
+    });
+
+    document.querySelector('#listing-cancel').addEventListener('click', resetListingForm);
+    document.querySelector('#my-listings').addEventListener('click', async (event) => {
+      const editButton = event.target.closest('[data-edit-listing]');
+      const deleteButton = event.target.closest('[data-delete-listing]');
+      if (editButton) {
+        const item = myListings.find((listing) => listing.id === editButton.dataset.editListing);
+        if (!item) return;
+        document.querySelector('#listing-id').value = String(item.id);
+        selectedImages = [...(item.images || [])];
+        renderImagePreviews();
+        const values = { name: item.name, description: item.description, price: item.price, currency: item.currency === 'USD' ? 'USD' : 'Kz', category: item.category, condition: item.condition, province: item.province, municipality: item.municipality, phone: item.phone };
+        listingFields.forEach((field) => { document.querySelector(`#listing-${field}`).value = values[field] ?? ''; });
+        document.querySelector('#listing-submit').textContent = 'Guardar alterações';
+        document.querySelector('#listing-cancel').hidden = false;
+        listingStatus.textContent = '';
+        showView('publicar');
+        document.querySelector('#listing-name').focus();
+      }
+      if (deleteButton) {
+        const index = myListings.findIndex((listing) => listing.id === deleteButton.dataset.deleteListing);
+        if (index < 0) return;
+        const deleted = await neon.from('market_listings').delete().eq('id', deleteButton.dataset.deleteListing);
+        if (deleted.error) { listingStatus.textContent = 'Não foi possível eliminar o anúncio online.'; return; }
+        myListings.splice(index, 1);
+        renderMyListings();
+        pruneImageURLs();
+        renderHomeProducts();
+        refreshFilterOptions();
+        renderProducts();
+      }
+    });
+    renderMyListings();
+
+    function mapOnlineListing(row) {
+      return { id: row.id, owner_id: row.owner_id, name: row.title, description: row.description, price: Number(row.price), currency: row.currency_code === 'USD' ? 'USD' : 'Kz', category: row.category, condition: row.product_condition, province: row.province, municipality: row.municipality || '', phone: row.contact_phone, images: [], emoji: '📦', color: '#eaf3ec', isDemo: false };
+    }
+    async function refreshOnlineListings() {
+      if (signedInUser) {
+        const { data: profile, error: profileError } = await neon.from('market_profiles').select('user_id').eq('user_id', signedInUser.id);
+        if (profileError) throw profileError;
+        if (!profile?.length) {
+        const displayName = (signedInUser.name || signedInUser.email.split('@')[0]).trim().slice(0, 80);
+        const { error } = await neon.from('market_profiles').insert({ user_id: signedInUser.id, display_name: displayName.length >= 2 ? displayName : 'Utilizador' });
+        if (error) throw error;
+        }
+      }
+      const { data, error } = await neon.from('market_listings').select('*').eq('status', 'published').order('published_at', { ascending: false }).limit(100);
+      if (error) throw error;
+      myListings.splice(0, myListings.length, ...(data || []).map(mapOnlineListing));
+      renderMyListings(); renderHomeProducts(); refreshFilterOptions(); renderProducts();
+    }
+
+    const authForm = document.querySelector('#auth-form');
+    const authStatus = document.querySelector('#auth-status');
+    const authSubmit = document.querySelector('#auth-submit');
+    const authSignup = document.querySelector('#auth-signup');
+    const authSignout = document.querySelector('#auth-signout');
+    function paintAuth(user) {
+      signedInUser = user || null;
+      document.querySelector('#auth-user').textContent = user ? `Sessão iniciada: ${user.email}` : 'Ainda não entraste.';
+      document.querySelector('#auth-name').hidden = Boolean(user);
+      document.querySelector('#auth-email').disabled = Boolean(user);
+      document.querySelector('#auth-password').hidden = Boolean(user);
+      document.querySelector('#auth-password').disabled = Boolean(user);
+      authSubmit.hidden = Boolean(user);
+      authSignup.hidden = Boolean(user);
+      authSignout.hidden = !user;
+      if (user) refreshOnlineListings().catch((error) => { console.error(error); authStatus.textContent = 'Sessão iniciada, mas não consegui carregar os anúncios.'; });
+    }
+    authForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      authStatus.textContent = 'A entrar…';
+      try {
+        const { data } = await neon.auth.signIn.email({ email: document.querySelector('#auth-email').value.trim(), password: document.querySelector('#auth-password').value });
+        paintAuth(data.user); authStatus.textContent = 'Sessão iniciada.';
+      } catch (error) { console.error('Erro de autenticação:', error); authStatus.textContent = error?.status === 403 || error?.statusCode === 403 ? 'O Neon recusou a origem deste aplicativo (403). Abre-o num endereço http://localhost:8000 ou no domínio autorizado; não é indicação de e-mail já usado.' : 'Não consegui entrar. Confirma o e-mail e a palavra-passe e tenta novamente.'; }
+    });
+    authSignup.addEventListener('click', async () => {
+      const email = document.querySelector('#auth-email').value.trim();
+      const password = document.querySelector('#auth-password').value;
+      const name = document.querySelector('#auth-name').value.trim();
+      if (name.length < 2 || !email || password.length < 8) { authStatus.textContent = 'Preenche um nome com pelo menos 2 caracteres, o e-mail e uma palavra-passe com pelo menos 8 caracteres.'; return; }
+      authStatus.textContent = 'A criar conta…';
+      try {
+        const { data } = await neon.auth.signUp.email({ email, password, name });
+        paintAuth(data.user); authStatus.textContent = 'Conta criada. Já podes publicar anúncios.';
+      } catch (error) { console.error('Erro de cadastro:', error); authStatus.textContent = error?.status === 403 || error?.statusCode === 403 ? 'O Neon recusou a origem deste aplicativo (403). Abre-o num endereço http://localhost:8000 ou no domínio autorizado; isto não significa que o e-mail já foi usado.' : 'Não consegui criar a conta. Confirma os dados e tenta novamente.'; }
+    });
+    authSignout.addEventListener('click', async () => {
+      await neon.auth.signOut();
+      signedInUser = null; myListings.splice(0); renderMyListings(); renderHomeProducts(); renderProducts();
+      paintAuth(null); authStatus.textContent = 'Sessão terminada.'; refreshOnlineListings().catch((error) => console.error('Anúncios online:', error));
+    });
+    neon.auth.getSession().then(async ({ data }) => { paintAuth(data?.user || null); try { if (!data?.user) await refreshOnlineListings(); } catch (error) { console.error('Anúncios online:', error); document.querySelector('#auth-status').textContent = 'Não consegui carregar os anúncios agora. Verifica a ligação à internet.'; } }).catch((error) => console.error('Auth session:', error));
+
+    const categoryFilter = document.querySelector('#filter-category');
+    const provinceFilter = document.querySelector('#filter-province');
+    const currencyFilter = document.querySelector('#filter-currency');
+    function refreshFilterOptions() {
+      const selectedCategory = categoryFilter.value;
+      const selectedProvince = provinceFilter.value;
+      const categories = [...new Set(allProducts().map((product) => product.category))].sort((a, b) => a.localeCompare(b, 'pt'));
+      const provinces = [...new Set(allProducts().map((product) => product.province))].sort((a, b) => a.localeCompare(b, 'pt'));
+      categoryFilter.innerHTML = '<option value="">Todas as categorias</option>' + categories.map((value) => `<option value="${escapeHTML(value)}">${escapeHTML(value)}</option>`).join('');
+      provinceFilter.innerHTML = '<option value="">Todas as províncias</option>' + provinces.map((value) => `<option value="${escapeHTML(value)}">${escapeHTML(value)}</option>`).join('');
+      categoryFilter.value = selectedCategory;
+      provinceFilter.value = selectedProvince;
+    }
+    refreshFilterOptions();
+
+    const homeProducts = document.querySelector('#home-products');
+    const searchProducts = document.querySelector('#search-products');
+    const searchQuery = document.querySelector('#search-query');
+    const minPrice = document.querySelector('#filter-min');
+    const maxPrice = document.querySelector('#filter-max');
+    const resultCount = document.querySelector('#result-count');
+
+    function renderProducts() {
+      const query = searchQuery.value.trim().toLocaleLowerCase('pt-AO');
+      const min = minPrice.value === '' ? null : Number(minPrice.value);
+      const max = maxPrice.value === '' ? null : Number(maxPrice.value);
+      const selectedCurrency = currencyFilter.value;
+      const matches = allProducts().filter((product) => {
+        const text = `${product.name} ${product.category} ${product.province} ${product.condition}`.toLocaleLowerCase('pt-AO');
+        return (!query || text.includes(query))
+          && (!categoryFilter.value || product.category === categoryFilter.value)
+          && (!provinceFilter.value || product.province === provinceFilter.value)
+          && (!selectedCurrency || (product.currency || 'Kz') === selectedCurrency)
+          && (min === null || product.price >= min)
+          && (max === null || product.price <= max);
+      });
+      const cards = matches.length ? matches.map(productCard).join('') : '<div class="empty-state">Não encontrei exemplos com estes critérios. Experimenta mudar ou limpar os filtros.</div>';
+      searchProducts.innerHTML = cards;
+      resultCount.innerHTML = `<strong>${matches.length}</strong> ${matches.length === 1 ? 'exemplo encontrado' : 'exemplos encontrados'}`;
+    }
+
+    function renderHomeProducts() {
+      homeProducts.innerHTML = [...myListings, ...demoProducts].slice(0, 6).map(productCard).join('');
+    }
+    renderHomeProducts();
+    [searchQuery, categoryFilter, provinceFilter, currencyFilter, minPrice, maxPrice].forEach((control) => {
+      control.addEventListener(control.tagName === 'INPUT' ? 'input' : 'change', renderProducts);
+    });
+    document.querySelector('#clear-filters').addEventListener('click', () => {
+      searchQuery.value = '';
+      categoryFilter.value = '';
+      provinceFilter.value = '';
+      currencyFilter.value = 'Kz';
+      minPrice.value = '';
+      maxPrice.value = '';
+      renderProducts();
+      searchQuery.focus();
+    });
+    renderProducts();
+
+    function showView(viewName) {
+      if (viewName === 'pesquisar') renderProducts();
+      else if (viewName === 'inicio') renderHomeProducts();
+      
+      viewPanels.forEach((panel) => {
+        const isActive = panel.dataset.viewPanel === viewName;
+        panel.hidden = !isActive;
+        panel.classList.toggle('is-active', isActive);
+      });
+
+      navigationButtons.forEach((button) => {
+        if (button.dataset.view === viewName) {
+          button.setAttribute('aria-current', 'page');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      });
+
+      const activePanel = document.querySelector(`[data-view-panel="${viewName}"]`);
+      if (activePanel) {
+        const heading = activePanel.querySelector('h1');
+        if (heading) {
+          document.title = `${heading.textContent.trim()} — Mercado Angola`;
+          heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: false });
+        }
+      }
+    }
+
+    navigationButtons.forEach((button) => {
+      button.addEventListener('click', () => showView(button.dataset.view));
+    });
+    document.querySelector('.settings-trigger').addEventListener('click', () => showView('definicoes'));
+
+    const themeLight = document.querySelector('#theme-light');
+    const themeDark = document.querySelector('#theme-dark');
+    const themeStatus = document.querySelector('#theme-status');
+    function applyTheme(theme, announce = false) {
+      const isDark = theme === 'dark';
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      themeLight.setAttribute('aria-pressed', String(!isDark));
+      themeDark.setAttribute('aria-pressed', String(isDark));
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#111714' : '#f7f8f5';
+      if (announce) {
+        try {
+          localStorage.setItem('mercado-angola-theme', isDark ? 'dark' : 'light');
+          themeStatus.textContent = `Modo ${isDark ? 'escuro' : 'claro'} ativado. A preferência ficou guardada neste navegador.`;
+        } catch {
+          themeStatus.textContent = `Modo ${isDark ? 'escuro' : 'claro'} ativado nesta sessão. Este navegador não permitiu guardar a preferência.`;
+        }
+      }
+    }
+    let savedTheme = 'light';
+    try {
+      const candidate = localStorage.getItem('mercado-angola-theme');
+      if (candidate === 'light' || candidate === 'dark') savedTheme = candidate;
+    } catch { /* mantém o modo claro se o navegador bloquear o armazenamento local */ }
+    applyTheme(savedTheme);
+    themeLight.addEventListener('click', () => applyTheme('light', true));
+    themeDark.addEventListener('click', () => applyTheme('dark', true));
+  </script>
+</body>
+</html>
