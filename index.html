@@ -83,6 +83,12 @@
     html[data-theme="dark"] .settings-credit-name { color:#a5dfb8!important; background:#294733; }
     html[data-theme="dark"] .product-description, html[data-theme="dark"] .form-field, html[data-theme="dark"] .filter-control { color:#c0cbc3; }
     html[data-theme="dark"] .product-tag { color:#243128; background:rgba(255,255,255,.9); }
+    html[data-theme="dark"] .chat-bubble { color:#edf3ef; background:#2b3630; }
+    html[data-theme="dark"] .chat-bubble.mine { color:#fff; background:#267d50; }
+    html[data-theme="dark"] .chat-compose textarea { color:#edf3ef; background:#202a24; border-color:var(--line); }
+    html[data-theme="dark"] .chat-compose textarea::placeholder { color:#a8b6ad; }
+    html[data-theme="dark"] .conversation-item { color:var(--ink); border-color:var(--line); }
+    html[data-theme="dark"] .conversation-item[aria-current="true"] { background:#20392c; }
     html[data-theme="dark"] .image-preview { background:#27332c; }
     html[data-theme="dark"] .image-preview-grid img, html[data-theme="dark"] .listing-thumb { border-color:var(--line); }
     html[data-theme="dark"] .splash-screen { background:radial-gradient(circle at 50% 38%, #25342a 0, #18231c 52%, #111714 100%); }
@@ -189,24 +195,52 @@
     .profile-public-note { margin:0; color:var(--muted); font-size:12px; line-height:1.55; }
     @media(max-width:760px){ .profile-form { grid-template-columns:1fr; } .account-avatar { width:78px;height:78px;font-size:25px; } .account-hero { gap:15px; } }
     @media(max-width:420px){ #auth-form.account-login-form { grid-template-columns:1fr; } #auth-form.account-login-form .form-actions,#auth-form.account-login-form .form-status { grid-column:auto; } .account-card { padding:15px; } }
-    .conversation-layout { display:grid; grid-template-columns:minmax(220px, .8fr) minmax(0, 1.5fr); gap:14px; align-items:start; }
-    .conversation-list, .chat-panel { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
-    .conversation-list { display:grid; gap:0; }
-    .conversation-item { width:100%; padding:14px; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--line); cursor:pointer; }
-    .conversation-item[aria-current="true"] { background:#edf5ef; }
-    .conversation-item strong, .conversation-item span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .conversation-item strong { color:var(--ink); font-size:13px; }
-    .conversation-item span { margin-top:5px; color:var(--muted); font-size:11px; }
-    .chat-panel { min-height:360px; display:flex; flex-direction:column; }
-    .chat-heading { padding:15px; border-bottom:1px solid var(--line); font-weight:750; }
-    .chat-messages { display:flex; flex:1; flex-direction:column; gap:9px; min-height:230px; max-height:48vh; overflow:auto; padding:14px; }
-    .chat-bubble { max-width:86%; padding:10px 12px; border-radius:14px; background:#f0f3f0; color:var(--ink); font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
-    .chat-bubble.mine { align-self:flex-end; color:#fff; background:var(--green); }
-    .chat-bubble time { display:block; margin-top:4px; font-size:10px; opacity:.75; }
-    .chat-compose { display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); }
-    .chat-compose textarea { flex:1; min-width:0; min-height:44px; max-height:120px; resize:vertical; padding:10px; border:1px solid var(--line); border-radius:10px; font:inherit; }
-    .chat-status { margin:0; padding:0 14px 10px; color:var(--muted); font-size:12px; }
-    @media (max-width:760px) { .conversation-layout { grid-template-columns:1fr; } .conversation-list { max-height:180px; overflow:auto; } .chat-panel { min-height:320px; } }
+    .conversation-layout { display:grid; grid-template-columns:minmax(260px,.78fr) minmax(0,1.55fr); gap:16px; align-items:stretch; }
+    .conversation-sidebar,.chat-panel { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:19px; overflow:hidden; box-shadow:var(--shadow); }
+    .conversation-sidebar { display:flex; flex-direction:column; min-height:510px; }
+    .conversation-sidebar-head { padding:19px 17px 14px; }
+    .conversation-sidebar-head h2 { margin:0; font-size:19px; letter-spacing:-.35px; }
+    .conversation-sidebar-head p { margin:5px 0 13px; color:var(--muted); font-size:11px; line-height:1.45; }
+    .conversation-search { display:flex; align-items:center; gap:9px; min-height:42px; padding:0 12px; color:var(--muted); background:var(--canvas); border:1px solid var(--line); border-radius:13px; }
+    .conversation-search svg { width:17px;height:17px;flex:0 0 auto;color:var(--green); }
+    .conversation-search input { width:100%;min-width:0;color:var(--ink);background:transparent;border:0;outline:0;font:inherit;font-size:12px; }
+    .conversation-list { display:grid; align-content:start; flex:1; gap:3px; max-height:430px; overflow:auto; padding:4px 8px 10px; }
+    .conversation-item { display:flex; align-items:center; gap:12px; width:100%; min-height:72px; padding:10px; text-align:left; background:transparent; border:0; border-radius:13px; cursor:pointer; transition:background .16s ease,transform .16s ease; }
+    .conversation-item:hover { background:#f4f7f4; }
+    .conversation-item:active { transform:scale(.99); }
+    .conversation-item[aria-current="true"] { background:var(--green-soft); }
+    .conversation-avatar,.chat-heading-avatar { display:grid; place-items:center; width:46px;height:46px;flex:0 0 auto;color:#fff;background:linear-gradient(145deg,var(--green),var(--green-dark));border-radius:50%;font-size:13px;font-weight:850;letter-spacing:.2px; }
+    .conversation-item-copy { min-width:0;flex:1; }
+    .conversation-item strong,.conversation-item span { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    .conversation-item strong { color:var(--ink);font-size:13px; }
+    .conversation-item span { margin-top:5px;color:var(--muted);font-size:11px; }
+    .conversation-item-meta { align-self:flex-start; padding-top:3px; color:var(--muted);font-size:9px;white-space:nowrap; }
+    .chat-panel { min-height:510px; display:flex; flex-direction:column; }
+    .chat-heading { display:flex;align-items:center;gap:12px;min-height:78px;padding:13px 17px;border-bottom:1px solid var(--line); }
+    .chat-heading-avatar { width:44px;height:44px; }
+    .chat-heading-copy { min-width:0;flex:1; }
+    .chat-heading-copy strong,.chat-heading-copy span { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    .chat-heading-copy strong { color:var(--ink);font-size:14px; }
+    .chat-heading-copy span { margin-top:5px;color:var(--muted);font-size:11px; }
+    .chat-private-badge { display:inline-flex;align-items:center;gap:6px;padding:7px 9px;color:var(--green-dark);background:var(--green-soft);border-radius:999px;font-size:10px;font-weight:750;white-space:nowrap; }
+    .chat-private-badge svg { width:13px;height:13px; }
+    .chat-messages { display:flex;flex:1;flex-direction:column;gap:10px;min-height:300px;max-height:58vh;overflow:auto;padding:19px 17px;background:linear-gradient(180deg,var(--paper),var(--canvas)); }
+    .chat-bubble { max-width:min(78%,440px);padding:11px 14px;border-radius:18px 18px 18px 5px;background:#edf1ed;color:var(--ink);font-size:13px;line-height:1.55;overflow-wrap:anywhere;box-shadow:0 2px 5px rgba(0,0,0,.035); }
+    .chat-bubble.mine { align-self:flex-end;color:#fff;background:var(--green);border-radius:18px 18px 5px 18px; }
+    .chat-bubble time { display:block;margin-top:5px;font-size:9px;opacity:.72;text-align:right; }
+    .chat-compose { display:flex;align-items:flex-end;gap:9px;padding:13px 15px;border-top:1px solid var(--line);background:var(--paper); }
+    .chat-compose textarea { flex:1;min-width:0;min-height:46px;max-height:120px;resize:vertical;padding:12px 14px;color:var(--ink);background:var(--canvas);border:1px solid var(--line);border-radius:16px;font:inherit;font-size:13px; }
+    .chat-compose .primary-button { min-height:46px;padding:0 18px;border-radius:15px; }
+    .chat-status { min-height:18px;margin:0;padding:0 16px 9px;color:var(--muted);font-size:11px; }
+    html[data-theme="dark"] .conversation-item:hover { background:#202a24; }
+    html[data-theme="dark"] .conversation-item[aria-current="true"] { background:#20392c; }
+    html[data-theme="dark"] .chat-bubble { color:#edf3ef;background:#2b3630; }
+    html[data-theme="dark"] .chat-bubble.mine { color:#fff;background:#267d50; }
+    html[data-theme="dark"] .chat-messages { background:linear-gradient(180deg,#1b2420,#151d19); }
+    html[data-theme="dark"] .chat-compose textarea { color:#edf3ef;background:#202a24;border-color:var(--line); }
+    html[data-theme="dark"] .chat-compose textarea::placeholder { color:#a8b6ad; }
+    @media (max-width:760px) { .conversation-layout { grid-template-columns:1fr;gap:12px; } .conversation-sidebar { min-height:0; } .conversation-sidebar-head { padding:15px 14px 10px; } .conversation-sidebar-head p { margin-bottom:10px; } .conversation-list { display:flex;max-height:114px;overflow-x:auto;overflow-y:hidden;padding:4px 8px 9px; } .conversation-item { flex:0 0 230px;min-height:66px; } .conversation-avatar { width:40px;height:40px; } .chat-panel { min-height:390px; } .chat-messages { min-height:230px;max-height:42vh;padding:15px 12px; } .chat-private-badge { font-size:0;padding:8px; } .chat-private-badge svg { width:16px;height:16px; } }
+    @media (max-width:390px) { .conversation-item { flex-basis:210px; } .chat-compose { padding:10px;gap:7px; } .chat-compose .primary-button { padding:0 13px; } .chat-bubble { max-width:88%; } }
     .search-box { display: flex; align-items: center; gap: 10px; margin: 22px 0 14px; padding: 0 15px; min-height: 52px; background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 5px 18px rgba(28,51,39,.04); }
     .search-box svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--green); }
     .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: 14px; }
@@ -412,7 +446,7 @@
         <section class="view" id="view-mensagens" data-view-panel="mensagens" aria-labelledby="titulo-mensagens" hidden>
           <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Falar com a comunidade</p><h1 id="titulo-mensagens">Mensagens</h1><p class="intro">As conversas com compradores e vendedores ficam aqui, dentro do Mercado Angola.</p></div>
           <div id="messages-signin" class="empty-state" hidden>Entra na tua conta para ver e enviar mensagens.</div>
-          <div id="messages-layout" class="conversation-layout" hidden><div id="conversation-list" class="conversation-list" aria-label="As tuas conversas"></div><section class="chat-panel" aria-label="Conversa"><div id="chat-heading" class="chat-heading">Escolhe uma conversa</div><div id="chat-messages" class="chat-messages" aria-live="polite"><div class="empty-state">Seleciona uma conversa ou inicia uma através de um anúncio.</div></div><form id="chat-compose" class="chat-compose" hidden><textarea id="chat-input" maxlength="2000" placeholder="Escreve a tua mensagem" aria-label="Mensagem" required></textarea><button class="primary-button" type="submit">Enviar</button></form><p id="chat-status" class="chat-status" role="status" aria-live="polite"></p></section></div>
+          <div id="messages-layout" class="conversation-layout" hidden><aside class="conversation-sidebar" aria-label="Lista de conversas"><div class="conversation-sidebar-head"><h2>Conversas</h2><p>As tuas mensagens sobre anúncios, num só lugar.</p><label class="conversation-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></svg><input id="conversation-search-input" type="search" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas"></label></div><div id="conversation-list" class="conversation-list" aria-label="As tuas conversas"></div></aside><section class="chat-panel" aria-label="Conversa"><div id="chat-heading" class="chat-heading"><div class="chat-heading-avatar" aria-hidden="true">MA</div><div class="chat-heading-copy"><strong>Escolhe uma conversa</strong><span>Seleciona uma conversa para começar</span></div></div><div id="chat-messages" class="chat-messages" aria-live="polite"><div class="empty-state">Seleciona uma conversa ou inicia uma através de um anúncio.</div></div><form id="chat-compose" class="chat-compose" hidden><textarea id="chat-input" maxlength="2000" placeholder="Escreve a tua mensagem" aria-label="Mensagem" required></textarea><button class="primary-button" type="submit"><span>Enviar</span></button></form><p id="chat-status" class="chat-status" role="status" aria-live="polite"></p></section></div>
         </section>
 
         <section class="view" id="view-conta" data-view-panel="conta" aria-labelledby="titulo-conta" hidden>
@@ -913,6 +947,7 @@
     const messagesSignin = document.querySelector('#messages-signin');
     const messagesLayout = document.querySelector('#messages-layout');
     const conversationList = document.querySelector('#conversation-list');
+    const conversationSearchInput = document.querySelector('#conversation-search-input');
     const chatHeading = document.querySelector('#chat-heading');
     const chatMessages = document.querySelector('#chat-messages');
     const chatCompose = document.querySelector('#chat-compose');
@@ -928,9 +963,19 @@
       messagesLayout.hidden = !allowed;
       if (!allowed) { conversations = []; activeConversation = null; }
     }
+    function conversationRole(conversation) {
+      return conversation.seller_id === signedInUser?.id ? 'Comprador interessado' : 'Vendedor';
+    }
     function conversationLabel(conversation) {
-      const isSeller = conversation.seller_id === signedInUser?.id;
-      return `${conversation.listing_title || 'Anúncio'} · ${isSeller ? 'Comprador interessado' : 'Vendedor'}`;
+      return `${conversation.listing_title || 'Anúncio'} · ${conversationRole(conversation)}`;
+    }
+    function initialsFor(value) {
+      return String(value || 'MA').trim().split(/\\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toLocaleUpperCase('pt-AO') || 'MA';
+    }
+    function shortConversationTime(value) {
+      const date = new Date(value);
+      const today = new Date();
+      return date.toDateString() === today.toDateString() ? date.toLocaleTimeString('pt-AO',{hour:'2-digit',minute:'2-digit'}) : date.toLocaleDateString('pt-AO',{day:'2-digit',month:'2-digit'});
     }
     async function loadConversations() {
       if (!signedInUser) { paintMessagesAccess(); return; }
@@ -949,13 +994,19 @@
         await loadMessages(activeConversation.id);
       } else if (activeConversation) {
         activeConversation = null;
-        chatHeading.textContent = 'Escolhe uma conversa';
+        paintChatHeading(null);
         chatMessages.innerHTML = '<div class="empty-state">Seleciona uma conversa ou inicia uma através de um anúncio.</div>';
         chatCompose.hidden = true;
       }
     }
     function renderConversationList() {
-      conversationList.innerHTML = conversations.length ? conversations.map((c) => `<button class="conversation-item" type="button" data-open-conversation="${escapeAttr(c.id)}" aria-current="${activeConversation?.id === c.id}"><strong>${escapeHTML(c.listing_title || 'Anúncio')}</strong><span>${c.seller_id === signedInUser.id ? 'Comprador interessado' : 'Vendedor'} · abrir conversa</span></button>`).join('') : '<div class="empty-state">Ainda não tens conversas. Abre um anúncio e toca em “Enviar mensagem”.</div>';
+      const term = conversationSearchInput.value.trim().toLocaleLowerCase('pt-AO');
+      const filtered = conversations.filter(c => `${c.listing_title || ''} ${conversationRole(c)}`.toLocaleLowerCase('pt-AO').includes(term));
+      conversationList.innerHTML = filtered.length ? filtered.map((c) => `<button class="conversation-item" type="button" data-open-conversation="${escapeAttr(c.id)}" aria-current="${activeConversation?.id === c.id}" aria-label="Abrir conversa: ${escapeAttr(c.listing_title || 'Anúncio')}"><span class="conversation-avatar" aria-hidden="true">${escapeHTML(initialsFor(c.listing_title || 'MA'))}</span><span class="conversation-item-copy"><strong>${escapeHTML(c.listing_title || 'Anúncio')}</strong><span>${escapeHTML(conversationRole(c))} · Mercado Angola</span></span><span class="conversation-item-meta">${escapeHTML(shortConversationTime(c.updated_at || c.created_at))}</span></button>`).join('') : `<div class="empty-state">${conversations.length ? 'Nenhuma conversa corresponde à pesquisa.' : 'Ainda não tens conversas. Abre um anúncio e toca em “Enviar mensagem”.'}</div>`;
+    }
+    function paintChatHeading(conversation) {
+      const title = conversation?.listing_title || 'Conversa';
+      chatHeading.innerHTML = `<span class="chat-heading-avatar" aria-hidden="true">${escapeHTML(initialsFor(title))}</span><span class="chat-heading-copy"><strong>${escapeHTML(title)}</strong><span>${escapeHTML(conversation ? `${conversationRole(conversation)} · Mensagem privada sobre anúncio` : 'Seleciona uma conversa para começar')}</span></span><span class="chat-private-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Privado</span>`;
     }
     async function loadMessages(conversationId) {
       const result = await neon.from('market_messages').select('*').eq('conversation_id', conversationId).order('created_at', { ascending: true }).limit(200);
@@ -965,12 +1016,13 @@
     }
     async function openConversation(conversation) {
       activeConversation = conversation;
-      chatHeading.textContent = conversationLabel(conversation);
+      paintChatHeading(conversation);
       chatCompose.hidden = false;
       chatStatus.textContent = '';
       renderConversationList();
       await loadMessages(conversation.id);
     }
+    conversationSearchInput.addEventListener('input', renderConversationList);
     async function startConversation(listingId) {
       if (!signedInUser) { showView('conta'); return; }
       const listing = myListings.find((item) => String(item.id) === String(listingId));
