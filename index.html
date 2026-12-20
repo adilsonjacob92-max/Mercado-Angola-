@@ -150,11 +150,45 @@
     .seller-profile summary { min-height:44px; display:flex; align-items:center; padding:10px 12px; color:var(--green-dark); font-size:12px; font-weight:750; cursor:pointer; }
     .seller-profile-body { padding:0 12px 12px; color:var(--muted); font-size:12px; line-height:1.55; overflow-wrap:anywhere; }
     .seller-profile-body strong { color:var(--ink); }
-    .profile-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0 24px; padding:20px; background:var(--paper); border:1px solid var(--line); border-radius:18px; }
+    .account-hero { display:flex; align-items:center; gap:18px; margin:0 0 22px; padding:4px 2px 8px; }
+    .account-avatar { display:grid; place-items:center; width:94px; height:94px; flex:0 0 auto; overflow:hidden; color:#fff; background:linear-gradient(145deg,var(--green),var(--green-dark)); border:5px solid #fff; border-radius:50%; box-shadow:0 0 0 4px var(--orange),0 8px 22px rgba(22,115,75,.16); font-size:30px; font-weight:850; letter-spacing:-1px; }
+    .account-avatar svg { width:42px; height:42px; }
+    .account-hero-copy { min-width:0; }
+    .account-hero-copy .eyebrow { margin:0 0 5px; }
+    .account-hero-copy h1 { margin:0; font-size:clamp(27px,5vw,38px); line-height:1.08; letter-spacing:-1.2px; }
+    .account-hero-copy p:last-child { max-width:480px; margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.5; }
+    .account-card { overflow:hidden; margin:0 0 16px; padding:18px; background:var(--paper); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); }
+    .account-card-heading { display:flex; align-items:center; gap:12px; margin:0 0 14px; }
+    .account-card-icon { display:grid; place-items:center; width:42px; height:42px; flex:0 0 auto; color:var(--green-dark); background:var(--green-soft); border-radius:14px; }
+    .account-card-icon.accent { color:#9b5a05; background:#fff2dc; }
+    .account-card-icon svg { width:21px; height:21px; }
+    .account-card-heading h2 { margin:0; font-size:15px; }
+    .account-card-heading p { margin:4px 0 0; color:var(--muted); font-size:11px; line-height:1.4; }
+    #auth-form.account-login-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; padding:0; background:transparent; border:0; border-radius:0; box-shadow:none; }
+    #auth-form.account-login-form .form-actions,#auth-form.account-login-form .form-status { grid-column:1/-1; }
+    #auth-user { margin:0; padding:12px 13px; color:var(--green-dark); background:var(--green-soft); border-radius:11px; font-size:12px; font-weight:700; overflow-wrap:anywhere; }
+    #auth-user:empty { display:none; }
+    .account-auth-state { display:flex; align-items:center; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+    .account-auth-state[hidden] { display:none; }
+    .account-auth-dot { width:9px; height:9px; flex:0 0 auto; border-radius:50%; background:#43a66c; box-shadow:0 0 0 4px #e5f3e9; }
+    .public-profile-card { overflow:hidden; margin:0 0 24px; background:var(--paper); border:1px solid var(--line); border-radius:17px; box-shadow:var(--shadow); }
+    .public-profile-card[hidden] { display:none; }
+    .public-profile-card summary { display:flex; align-items:center; gap:13px; min-height:82px; padding:15px 17px; list-style:none; cursor:pointer; }
+    .public-profile-card summary::-webkit-details-marker { display:none; }
+    .public-profile-mark { display:grid; place-items:center; width:45px; height:45px; flex:0 0 auto; color:#9b5a05; background:#fff2dc; border-radius:14px; }
+    .public-profile-mark svg { width:23px; height:23px; }
+    .public-profile-summary-copy { flex:1; min-width:0; }
+    .public-profile-summary-copy strong,.public-profile-summary-copy span { display:block; overflow:hidden; text-overflow:ellipsis; }
+    .public-profile-summary-copy strong { color:var(--ink); font-size:14px; }
+    .public-profile-summary-copy span { margin-top:4px; color:var(--muted); font-size:11px; line-height:1.45; }
+    .profile-chevron { width:20px; height:20px; flex:0 0 auto; color:var(--green); transition:transform .2s ease; }
+    .public-profile-card[open] .profile-chevron { transform:rotate(90deg); }
+    .profile-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:0; padding:2px 18px 18px; background:var(--paper); border:0; border-top:1px solid var(--line); border-radius:0; box-shadow:none; }
     .profile-form[hidden] { display:none; }
     .profile-form h2, .profile-form .profile-public-note, .profile-form .profile-form-actions, .profile-form .form-status { grid-column:1/-1; }
     .profile-public-note { margin:0; color:var(--muted); font-size:12px; line-height:1.55; }
-    @media(max-width:760px){ .profile-form { grid-template-columns:1fr; } }
+    @media(max-width:760px){ .profile-form { grid-template-columns:1fr; } .account-avatar { width:78px;height:78px;font-size:25px; } .account-hero { gap:15px; } }
+    @media(max-width:420px){ #auth-form.account-login-form { grid-template-columns:1fr; } #auth-form.account-login-form .form-actions,#auth-form.account-login-form .form-status { grid-column:auto; } .account-card { padding:15px; } }
     .conversation-layout { display:grid; grid-template-columns:minmax(220px, .8fr) minmax(0, 1.5fr); gap:14px; align-items:start; }
     .conversation-list, .chat-panel { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
     .conversation-list { display:grid; gap:0; }
@@ -364,7 +398,7 @@
             <label class="form-field">Província<select id="listing-province" name="province" required><option value="">Escolhe a província</option><option>Bengo</option><option>Benguela</option><option>Bié</option><option>Cabinda</option><option>Cuando</option><option>Cuanza Norte</option><option>Cuanza Sul</option><option>Cubango</option><option>Cunene</option><option>Huambo</option><option>Huíla</option><option>Icolo e Bengo</option><option>Luanda</option><option>Lunda Norte</option><option>Lunda Sul</option><option>Malanje</option><option>Moxico</option><option>Moxico Leste</option><option>Namibe</option><option>Uíge</option><option>Zaire</option></select></label>
             <label class="form-field">Município <span class="form-help">Opcional nesta versão.</span><input id="listing-municipality" name="municipality" type="text" maxlength="60" placeholder="Ex.: Belas"></label>
             <div class="image-picker full">
-              <label for="listing-images">Imagens do produto <span class="form-help">Escolhe até 5 imagens JPG, PNG, WebP ou GIF. Máximo de 5 MB por imagem.</span></label>
+              <label for="listing-images">Imagens do produto <span class="form-help">Até 5 imagens JPG, PNG, WebP ou GIF; máximo de 5 MB por imagem. As fotos são guardadas online no espaço gratuito do projeto.</span></label>
               <input id="listing-images" name="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
               <p class="image-status" id="image-status" role="status" aria-live="polite"></p>
               <div class="image-preview-grid" id="image-previews" aria-label="Pré-visualização das imagens selecionadas"></div>
@@ -372,7 +406,7 @@
             <div class="form-actions"><button class="primary-button" id="listing-submit" type="submit">Guardar anúncio</button><button class="secondary-button" id="listing-cancel" type="button" hidden>Cancelar edição</button></div>
             <p class="form-status" id="listing-status" role="status" aria-live="polite"></p>
           </form>
-          <p class="session-note"><strong>Importante:</strong> os anúncios publicados com a tua conta ficam online. As imagens selecionadas ainda ficam apenas nesta sessão e não são partilhadas.</p>
+          <p class="session-note"><strong>Imagens:</strong> as fotos são guardadas no armazenamento gratuito do projeto (limite de 5 GB) e ficam visíveis no anúncio publicado. Até 5 MB por foto.</p>
         </section>
 
         <section class="view" id="view-mensagens" data-view-panel="mensagens" aria-labelledby="titulo-mensagens" hidden>
@@ -382,30 +416,38 @@
         </section>
 
         <section class="view" id="view-conta" data-view-panel="conta" aria-labelledby="titulo-conta" hidden>
-          <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>O teu espaço</p><h1 id="titulo-conta">Minha conta</h1><p class="intro">Entra ou cria uma conta para guardar anúncios no Mercado Angola.</p></div>
-          <section class="settings-card" aria-label="Acesso à conta">
-            <form id="auth-form" class="listing-form">
+          <div class="account-hero">
+            <div class="account-avatar" id="account-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+            <div class="account-hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span>O teu espaço</p><h1 id="titulo-conta"><span id="account-display-name">Minha conta</span></h1><p id="account-intro">Entra ou cria uma conta para publicar anúncios e conversar com a comunidade.</p></div>
+          </div>
+          <section class="account-card" aria-label="Dados de acesso à conta">
+            <div class="account-card-heading"><span class="account-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h2 id="account-auth-heading">Aceder à conta</h2><p id="account-auth-subheading">Entra ou cria o teu acesso ao mercado</p></div></div>
+            <form id="auth-form" class="listing-form account-login-form">
               <label class="form-field">Nome<input id="auth-name" autocomplete="name" maxlength="80" placeholder="O teu nome"></label>
               <label class="form-field">E-mail<input id="auth-email" type="email" autocomplete="email" required placeholder="nome@email.com"></label>
               <label class="form-field">Palavra-passe<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="Mínimo 8 caracteres"></label>
-              <div class="form-actions"><button class="primary-button" id="auth-submit" type="submit">Entrar</button><button class="secondary-button" id="auth-signup" type="button">Criar conta</button><button class="secondary-button" id="auth-signout" type="button" hidden>Sair</button></div>
+              <div class="form-actions"><button class="primary-button" id="auth-submit" type="submit">Entrar</button><button class="secondary-button" id="auth-signup" type="button">Criar conta</button><button class="secondary-button" id="auth-signout" type="button" hidden>Sair da conta</button></div>
               <p class="form-status" id="auth-status" role="status" aria-live="polite"></p>
             </form>
             <p id="auth-user" class="form-help"></p>
+            <div id="account-auth-state" class="account-auth-state" hidden><span class="account-auth-dot" aria-hidden="true"></span><span id="account-auth-email"></span></div>
           </section>
-          <form id="profile-form" class="profile-form" hidden>
-            <h2>O meu perfil público</h2>
-            <p class="profile-public-note">O nome, a província, o número e a descrição ficam públicos para quem abrir qualquer um dos teus anúncios. Não coloques e-mail, palavra-passe ou informação privada.</p>
-            <label class="form-field">Nome público<input id="profile-name" maxlength="80" required placeholder="Como queres aparecer"></label>
-            <label class="form-field">Província<select id="profile-province" required><option value="">Escolhe a província</option><option>Bengo</option><option>Benguela</option><option>Bié</option><option>Cabinda</option><option>Cuando</option><option>Cuanza Norte</option><option>Cuanza Sul</option><option>Cubango</option><option>Cunene</option><option>Huambo</option><option>Huíla</option><option>Icolo e Bengo</option><option>Luanda</option><option>Lunda Norte</option><option>Lunda Sul</option><option>Malanje</option><option>Moxico</option><option>Moxico Leste</option><option>Namibe</option><option>Uíge</option><option>Zaire</option></select></label>
-            <label class="form-field">Número de contacto<input id="profile-phone" type="tel" maxlength="30" inputmode="tel" placeholder="Ex.: +244 9XX XXX XXX" required></label>
-            <label class="form-field">Descrição<textarea id="profile-description" maxlength="500" placeholder="Conta um pouco sobre ti ou sobre o que vendes" required></textarea></label>
-            <div class="form-actions profile-form-actions"><button class="primary-button" type="submit">Guardar perfil</button></div>
-            <p id="profile-status" class="form-status" role="status" aria-live="polite"></p>
-          </form>
+          <details class="public-profile-card" id="profile-details">
+            <summary><span class="public-profile-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9m6 10V5m6 14v-7m5 7V3"/></svg></span><span class="public-profile-summary-copy"><strong id="profile-summary-title">O meu perfil público</strong><span id="profile-summary-description">Nome, província, número e descrição apresentados nos teus anúncios</span></span><svg class="profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <form id="profile-form" class="profile-form" hidden>
+              <h2>O meu perfil público</h2>
+              <p class="profile-public-note">O nome, a província, o número e a descrição ficam públicos para quem abrir qualquer um dos teus anúncios. Não coloques e-mail, palavra-passe ou informação privada.</p>
+              <label class="form-field">Nome público<input id="profile-name" maxlength="80" required placeholder="Como queres aparecer"></label>
+              <label class="form-field">Província<select id="profile-province" required><option value="">Escolhe a província</option><option>Bengo</option><option>Benguela</option><option>Bié</option><option>Cabinda</option><option>Cuando</option><option>Cuanza Norte</option><option>Cuanza Sul</option><option>Cubango</option><option>Cunene</option><option>Huambo</option><option>Huíla</option><option>Icolo e Bengo</option><option>Luanda</option><option>Lunda Norte</option><option>Lunda Sul</option><option>Malanje</option><option>Moxico</option><option>Moxico Leste</option><option>Namibe</option><option>Uíge</option><option>Zaire</option></select></label>
+              <label class="form-field">Número de contacto<input id="profile-phone" type="tel" maxlength="30" inputmode="tel" placeholder="Ex.: +244 9XX XXX XXX" required></label>
+              <label class="form-field">Descrição<textarea id="profile-description" maxlength="500" placeholder="Conta um pouco sobre ti ou sobre o que vendes" required></textarea></label>
+              <div class="form-actions profile-form-actions"><button class="primary-button" type="submit">Guardar perfil</button></div>
+              <p id="profile-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </details>
           <div class="my-listings-heading"><h2>Meus anúncios</h2><span id="my-listings-count">0 anúncios</span></div>
           <div id="my-listings" aria-live="polite"></div>
-          <p class="session-note"><strong>Nota:</strong> anúncios publicados com conta ficam na base de dados. As fotos ainda não são enviadas para armazenamento online.</p>
+          <p class="session-note"><strong>Fotos:</strong> anúncios e imagens ficam guardados online; o espaço gratuito tem limite de 5 GB por projeto.</p>
         </section>
 
         <section class="view" id="view-definicoes" data-view-panel="definicoes" aria-labelledby="titulo-definicoes" hidden>
@@ -413,7 +455,7 @@
           <div class="settings-panel">
             <article class="settings-card" aria-labelledby="appearance-title"><h2 id="appearance-title">Aparência</h2><p>Escolhe o tema que preferes para o aplicativo.</p><div class="theme-options" role="group" aria-label="Escolher modo de cor"><button class="theme-choice" id="theme-light" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>Modo claro</button><button class="theme-choice" id="theme-dark" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></svg>Modo escuro</button></div><p class="theme-status" id="theme-status" role="status" aria-live="polite"></p></article>
             <article class="settings-card"><h2>Explorar produtos</h2><p>Na página inicial e em Pesquisar aparecem anúncios publicados. Filtra por categoria, província, moeda e preço.</p></article>
-            <article class="settings-card"><h2>Criar um anúncio</h2><p>Em Publicar, preenche os dados e guarda o anúncio online. As fotografias ainda não são guardadas online.</p></article>
+            <article class="settings-card"><h2>Criar um anúncio</h2><p>Em Publicar, preenche os dados e guarda o anúncio online, com até 5 imagens por anúncio.</p></article>
             <article class="settings-card"><h2>Mensagens e contas</h2><p>As contas, anúncios e conversas privadas usam Neon Auth e Neon Data API. As conversas só ficam visíveis ao comprador e ao vendedor.</p></article>
             <article class="settings-card settings-credit-card"><h2>Créditos</h2><p>Aplicativo de mercado online pensado para Angola.</p><p class="settings-credit-name">Criação feita por Adelson VPN</p></article>
           </div>
@@ -436,6 +478,9 @@
       auth: { url: 'https://ep-spring-cake-bdq9lg6x.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth', allowAnonymous: true },
       dataApi: { url: 'https://ep-spring-cake-bdq9lg6x.apirest.c-8.us-east-2.aws.neon.tech/neondb/rest/v1' }
     });
+    const IMAGE_UPLOAD_URL = 'https://br-hidden-poetry-bdtwqj0x-marketimages.compute.c-8.us-east-2.aws.neon.tech/';
+    const IMAGE_BUCKET = 'mercado-angola-images';
+    const IMAGE_STORAGE_BASE = 'https://br-hidden-poetry-bdtwqj0x.storage.c-8.us-east-2.aws.neon.tech';
     // Navegação e conexão real ao Neon; nenhuma senha de banco fica no HTML.
     const splashScreen = document.querySelector('#splash-screen');
     const marketApp = document.querySelector('#market-app');
@@ -471,7 +516,7 @@
     }
     function pruneImageURLs() {
       const usedFiles = new Set(selectedImages);
-      myListings.forEach((listing) => (listing.images || []).forEach((file) => usedFiles.add(file)));
+      myListings.forEach((listing) => (listing.images || []).forEach((file) => { if (file instanceof File) usedFiles.add(file); }));
       for (const [file, url] of imageURLCacheEntries) {
         if (!usedFiles.has(file)) revokeImageURL(file);
       }
@@ -535,7 +580,7 @@
       return `
       <article class="product-card">
         <div class="product-art${photo ? ' has-photo' : ''}" style="--art-bg:${escapeHTML(product.color || '#edf3ed')}" aria-label="Imagem ilustrativa: ${escapeHTML(product.name)}">
-          ${photo ? `<img src="${imageURL(photo)}" alt="${escapeHTML(product.name)}">` : ''}
+          ${photo ? `<img src="${escapeHTML(photo.url || imageURL(photo))}" alt="${escapeHTML(product.name)}">` : ''}
           <span class="product-tag">${escapeHTML(product.condition)} · Anúncio online</span>
           <span class="product-emoji" aria-hidden="true">${escapeHTML(product.emoji || '📦')}</span>
         </div>
@@ -560,7 +605,7 @@
       }
       container.innerHTML = ownedListings.map((item) => `
         <article class="listing-card">
-          ${item.images?.[0] ? `<img class="listing-thumb" src="${imageURL(item.images[0])}" alt="Foto de ${escapeHTML(item.name)}">` : `<span class="listing-emoji" aria-hidden="true">${escapeHTML(item.emoji)}</span>`}
+          ${item.images?.[0] ? `<img class="listing-thumb" src="${escapeHTML(item.images[0].url || imageURL(item.images[0]))}" alt="Foto de ${escapeHTML(item.name)}">` : `<span class="listing-emoji" aria-hidden="true">${escapeHTML(item.emoji)}</span>`}
           <div class="listing-card-info"><strong>${escapeHTML(item.name)}</strong><span>${formatPrice(item.price, item.currency)} · ${escapeHTML(item.province)}${item.municipality ? `, ${escapeHTML(item.municipality)}` : ''} · ${escapeHTML(item.condition)}</span></div>
           ${item.owner_id === signedInUser?.id ? `<div class="listing-actions"><button type="button" data-edit-listing="${item.id}">Editar</button><button class="delete-listing" type="button" data-delete-listing="${item.id}">Eliminar</button></div>` : ''}
         </article>`).join('');
@@ -579,6 +624,37 @@
       listingStatus.textContent = '';
     }
 
+    async function uploadListingImages(listingId, files, existingImages = []) {
+      if (!files.length) return existingImages;
+      const sessionResult = await neon.auth.getSession();
+      const token = sessionResult?.data?.session?.token;
+      if (!token) throw new Error('A tua sessão expirou. Entra novamente antes de enviar as fotos.');
+      const prepare = await fetch(IMAGE_UPLOAD_URL, { method:'POST', headers:{ 'Authorization':`Bearer ${token}`, 'Content-Type':'application/json' }, body:JSON.stringify({ listing_id:listingId, files:files.map(file=>({type:file.type,size:file.size})) }) });
+      const prepared = await prepare.json().catch(()=>({}));
+      if (!prepare.ok) throw new Error(prepared.error || 'Não consegui preparar o envio das fotos.');
+      const uploaded = [];
+      for (const item of prepared.uploads || []) {
+        const file = files[uploaded.length];
+        const result = await fetch(item.url, { method:'PUT', headers:item.headers, body:file });
+        if (!result.ok) throw new Error(`Falha ao enviar ${file.name} (HTTP ${result.status}).`);
+        uploaded.push({ listing_id:listingId, storage_bucket:IMAGE_BUCKET, object_key:item.object_key, mime_type:file.type, byte_size:file.size, sort_order:item.sort_order, url:item.public_url });
+      }
+      if (uploaded.length) {
+        const { data, error } = await neon.from('market_listing_images').insert(uploaded.map(({url,...row})=>row)).select('id,listing_id,storage_bucket,object_key,mime_type,byte_size,sort_order');
+        if (error) throw error;
+        uploaded.forEach((item,index)=>{ item.id=data?.[index]?.id; });
+      }
+      return [...existingImages, ...uploaded];
+    }
+    function publicImageURL(image) { return `${IMAGE_STORAGE_BASE}/${encodeURIComponent(image.storage_bucket || IMAGE_BUCKET)}/${String(image.object_key || '').split('/').map(encodeURIComponent).join('/')}`; }
+    async function loadListingImages(listingIds) {
+      if (!listingIds.length) return new Map();
+      const { data, error } = await neon.from('market_listing_images').select('id,listing_id,storage_bucket,object_key,mime_type,byte_size,sort_order').in('listing_id', listingIds).order('sort_order',{ascending:true});
+      if (error) throw error;
+      const images = new Map();
+      (data || []).forEach(image=>{ image.url=publicImageURL(image); const list=images.get(image.listing_id)||[]; list.push(image); images.set(image.listing_id,list); });
+      return images;
+    }
     listingForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!listingForm.reportValidity()) return;
@@ -636,19 +712,25 @@
           result = await neon.from('market_listings').insert(row).select().single();
         }
         if (result.error) throw result.error;
-        const saved = { ...listing, id: result.data.id, owner_id: signedInUser.id, isDemo: false, currency: result.data.currency_code === 'USD' ? 'USD' : 'Kz', images: [] };
+        let listingImages = previous?.images || [];
+        let imageUploadError = null;
+        try { listingImages = await uploadListingImages(result.data.id, selectedImages, listingImages); }
+        catch (error) { console.error('Falha ao enviar imagens:', error); imageUploadError = error; }
+        const saved = { ...listing, id: result.data.id, owner_id: signedInUser.id, isDemo: false, currency: result.data.currency_code === 'USD' ? 'USD' : 'Kz', images: listingImages };
         if (previous) Object.assign(previous, saved); else myListings.unshift(saved);
-        listingStatus.textContent = 'Anúncio guardado online. As fotografias ainda não foram enviadas.';
+        listingStatus.textContent = imageUploadError ? `Anúncio guardado, mas as fotos não foram enviadas: ${imageUploadError.message}` : listingImages.length ? `Anúncio e ${listingImages.length} foto(s) guardados online.` : 'Anúncio guardado online.';
       } catch (error) {
         console.error('Falha ao guardar anúncio no Neon:', error);
-        listingStatus.textContent = 'Não foi possível guardar online. Confirma a ligação e tenta novamente.';
+        listingStatus.textContent = `Não foi possível guardar online: ${error?.message || 'confirma a ligação e tenta novamente.'}`;
         return;
       }
       renderMyListings();
       renderHomeProducts();
       refreshFilterOptions();
       renderProducts();
+      const listingNotice = listingStatus.textContent;
       resetListingForm();
+      document.querySelector('#auth-status').textContent = listingNotice;
       pruneImageURLs();
       showView('conta');
     });
@@ -661,7 +743,7 @@
         const item = myListings.find((listing) => listing.id === editButton.dataset.editListing);
         if (!item) return;
         document.querySelector('#listing-id').value = String(item.id);
-        selectedImages = [...(item.images || [])];
+        selectedImages = [];
         renderImagePreviews();
         const values = { name: item.name, description: item.description, price: item.price, currency: item.currency === 'USD' ? 'USD' : 'Kz', category: item.category, condition: item.condition, province: item.province, municipality: item.municipality };
         listingFields.forEach((field) => { document.querySelector(`#listing-${field}`).value = values[field] ?? ''; });
@@ -692,8 +774,37 @@
     let myProfile = null;
     const profileForm = document.querySelector('#profile-form');
     const profileStatus = document.querySelector('#profile-status');
+    function updateAccountPresentation() {
+      const user = signedInUser;
+      const name = (myProfile?.display_name || user?.name || user?.email?.split('@')[0] || '').trim();
+      document.querySelector('#account-display-name').textContent = user ? (name || 'Minha conta') : 'Minha conta';
+      document.querySelector('#account-intro').textContent = user ? 'Gere o teu perfil público, os teus anúncios e as conversas num só lugar.' : 'Entra ou cria uma conta para publicar anúncios e conversar com a comunidade.';
+      document.querySelector('#account-auth-heading').textContent = user ? 'A tua conta' : 'Aceder à conta';
+      document.querySelector('#account-auth-subheading').textContent = user ? 'Dados de acesso à tua conta Mercado Angola' : 'Entra ou cria o teu acesso ao mercado';
+      document.querySelector('#account-auth-state').hidden = !user;
+      document.querySelector('#account-auth-email').textContent = user ? `Sessão iniciada: ${user.email}` : '';
+      document.querySelector('#auth-user').hidden = Boolean(user);
+      document.querySelector('#auth-name').closest('label').hidden = Boolean(user);
+      document.querySelector('#auth-email').closest('label').hidden = Boolean(user);
+      document.querySelector('#auth-password').closest('label').hidden = Boolean(user);
+      document.querySelector('#profile-details').hidden = !user;
+      const avatar = document.querySelector('#account-avatar');
+      if (user) {
+        const initials = name.split(/\\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toLocaleUpperCase('pt-AO');
+        avatar.textContent = initials || 'MA';
+        avatar.setAttribute('aria-label', `Perfil de ${name || 'utilizador'}`);
+      } else {
+        avatar.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+        avatar.setAttribute('aria-label','Perfil do utilizador');
+      }
+      const summaryTitle = document.querySelector('#profile-summary-title');
+      const summaryDescription = document.querySelector('#profile-summary-description');
+      summaryTitle.textContent = myProfile?.display_name || 'O meu perfil público';
+      const parts = [myProfile?.province, myProfile?.contact_phone].filter(Boolean);
+      summaryDescription.textContent = parts.length ? `${parts.join(' · ')} · Edita os dados que aparecem nos teus anúncios` : 'Nome, província, número e descrição apresentados nos teus anúncios';
+    }
     async function loadMyProfile() {
-      if (!signedInUser) { myProfile = null; profileForm.hidden = true; return; }
+      if (!signedInUser) { myProfile = null; profileForm.hidden = true; updateAccountPresentation(); return; }
       const result = await neon.from('market_profiles').select('user_id,display_name,province,contact_phone,description').eq('user_id', signedInUser.id).limit(1);
       if (result.error) throw result.error;
       myProfile = result.data?.[0] || null;
@@ -702,6 +813,7 @@
       document.querySelector('#profile-province').value = myProfile?.province || '';
       document.querySelector('#profile-phone').value = myProfile?.contact_phone || '';
       document.querySelector('#profile-description').value = myProfile?.description || '';
+      updateAccountPresentation();
     }
     profileForm.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -739,6 +851,8 @@
       const { data, error } = await neon.from('market_listings').select('*').eq('status', 'published').order('published_at', { ascending: false }).limit(100);
       if (error) throw error;
       myListings.splice(0, myListings.length, ...(data || []).map(mapOnlineListing));
+      const imagesByListing = await loadListingImages(myListings.map(item=>item.id));
+      myListings.forEach(item=>{ item.images=imagesByListing.get(item.id)||[]; });
       await refreshPublicSellerProfiles(myListings);
       if (signedInUser) await loadMyProfile();
       renderMyListings(); renderHomeProducts(); refreshFilterOptions(); renderProducts();
