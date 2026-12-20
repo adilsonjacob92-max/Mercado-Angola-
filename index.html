@@ -245,7 +245,14 @@
     .form-help { color: var(--muted); font-size: 11px; font-weight: 450; line-height: 1.5; }
     .image-picker { display:grid; gap:12px; padding:15px; background:#f8faf8; border:1px dashed #b9cbbd; border-radius:14px; }
     .image-picker label { display:grid; gap:6px; color:#536158; font-size:12px; font-weight:750; }
-    .image-picker input[type="file"] { max-width:100%; color:var(--muted); font:inherit; font-size:12px; }
+    .image-picker .image-label { display:grid;gap:6px;color:#536158;font-size:12px;font-weight:750; }
+    .image-select-control { display:inline-flex;align-self:start;cursor:pointer; }
+    .image-picker input[type="file"] { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0; }
+    .image-select-button { display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 15px;color:#fff;background:var(--green);border:0;border-radius:12px;font:inherit;font-size:13px;font-weight:800; }
+    .image-select-control:hover .image-select-button { background:var(--green-dark); }
+    .image-select-control:focus-within .image-select-button { outline:3px solid #93c9a9;outline-offset:3px; }
+    .image-select-button svg { width:19px;height:19px; }
+    .image-picker-tip { margin:-3px 0 0;color:var(--muted);font-size:11px;line-height:1.45; }
     .image-preview-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:10px; }
     .image-picker:focus-within { border-color:#93c9a9; box-shadow:0 0 0 3px rgba(147,201,169,.2); }
     .listing-form [required] + .form-help { color:var(--muted); }
@@ -407,8 +414,9 @@
             <label class="form-field">Província<select id="listing-province" name="province" required><option value="">Escolhe a província</option><option>Bengo</option><option>Benguela</option><option>Bié</option><option>Cabinda</option><option>Cuando</option><option>Cuanza Norte</option><option>Cuanza Sul</option><option>Cubango</option><option>Cunene</option><option>Huambo</option><option>Huíla</option><option>Icolo e Bengo</option><option>Luanda</option><option>Lunda Norte</option><option>Lunda Sul</option><option>Malanje</option><option>Moxico</option><option>Moxico Leste</option><option>Namibe</option><option>Uíge</option><option>Zaire</option></select></label>
             <label class="form-field">Município <span class="form-help">Opcional nesta versão.</span><input id="listing-municipality" name="municipality" type="text" maxlength="60" placeholder="Ex.: Belas"></label>
             <div class="image-picker full">
-              <label for="listing-images">Imagens do produto <span class="form-help">Até 5 imagens JPG, PNG, WebP ou GIF; máximo de 5 MB por imagem. As fotos são guardadas online no espaço gratuito do projeto.</span></label>
-              <input id="listing-images" name="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+              <div class="image-label">Imagens do produto <span class="form-help">Até 5 imagens JPG, PNG, WebP ou GIF; máximo de 5 MB por imagem. As fotos são guardadas online no espaço gratuito do projeto.</span></div>
+              <label class="image-select-control" for="listing-images"><span class="image-select-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>Escolher fotos</span><input id="listing-images" name="images" type="file" accept="image/*" multiple aria-describedby="image-picker-tip image-status"></label>
+              <p class="image-picker-tip" id="image-picker-tip">Escolhe fotos da Galeria ou dos Ficheiros. As miniaturas aparecem aqui depois da seleção.</p>
               <p class="image-status" id="image-status" role="status" aria-live="polite"></p>
               <div class="image-preview-grid" id="image-previews" aria-label="Pré-visualização das imagens selecionadas"></div>
             </div>
@@ -662,7 +670,8 @@
         return;
       }
       if (!myProfile?.province || !myProfile?.contact_phone || !myProfile?.description) {
-        listingStatus.textContent = 'Completa primeiro o teu perfil público — província, número e descrição — para publicar o anúncio.';
+        const missing = [!myProfile?.province && 'província', !myProfile?.contact_phone && 'número de contacto', !myProfile?.description && 'descrição'].filter(Boolean);
+        listingStatus.textContent = `Para publicar, completa no teu perfil: ${missing.join(', ')}. As imagens selecionadas ficam no formulário; depois volta a Publicar e guarda.`;
         showView('conta');
         return;
       }
