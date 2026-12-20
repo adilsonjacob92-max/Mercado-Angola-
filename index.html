@@ -26,25 +26,7 @@
     [hidden] { display: none !important; }
     body { margin: 0; min-width: 320px; color: var(--ink); background: var(--canvas); }
     button { font: inherit; }
-    .app-shell { min-height: 100vh; }
-    .app-shell[hidden] { display:none !important; }
-    .splash-screen { position:fixed; z-index:1000; inset:0; min-height:100vh; min-height:100svh; display:grid; place-items:center; overflow-y:auto; padding:28px 20px; background:radial-gradient(circle at 50% 38%, #ffffff 0, #f1f7f1 48%, #e7f0e8 100%); }
-    .splash-screen[hidden] { display:none !important; }
-    .app-shell:not([hidden]) { display:block; }
-    body.splash-open { overflow:hidden; }
-    body.splash-open .app-shell { visibility:hidden; pointer-events:none; }
-    body.splash-open .splash-screen { visibility:visible; pointer-events:auto; }
-    .splash-content { width:min(100%, 430px); display:grid; justify-items:center; text-align:center; }
-    .splash-logo { display:grid; place-items:center; width:96px; height:96px; margin-bottom:24px; color:#fff; background:var(--green); border-radius:30px; box-shadow:0 18px 42px rgba(22,115,75,.22); }
-    .splash-logo svg { width:52px; height:52px; }
-    .splash-title { margin:0; color:var(--ink); font-size:clamp(32px,8vw,48px); line-height:1.05; letter-spacing:-1.8px; }
-    .splash-title span { color:var(--green); }
-    .splash-tagline { margin:14px 0 28px; color:var(--muted); font-size:15px; line-height:1.6; }
-    .splash-enter { min-height:50px; padding:0 26px; color:#fff; background:var(--green); border:0; border-radius:14px; box-shadow:0 8px 20px rgba(22,115,75,.18); font:inherit; font-size:14px; font-weight:800; cursor:pointer; transition:background .16s ease, transform .16s ease; }
-    .splash-enter:hover { background:var(--green-dark); transform:translateY(-1px); }
-    .splash-enter:focus-visible { outline:3px solid #93c9a9; outline-offset:4px; }
-    @media (max-width: 420px) { .splash-logo { width:82px; height:82px; border-radius:25px; } .splash-logo svg { width:44px; height:44px; } .splash-tagline { font-size:14px; } }
-    @media (prefers-reduced-motion: reduce) { .splash-enter { transition:none; } }
+    .app-shell { min-height:100vh; }
     .topbar {
       position: sticky; top: 0; z-index: 5;
       display: flex; align-items: center; justify-content: space-between; gap: 20px;
@@ -91,8 +73,6 @@
     html[data-theme="dark"] .conversation-item[aria-current="true"] { background:#20392c; }
     html[data-theme="dark"] .image-preview { background:#27332c; }
     html[data-theme="dark"] .image-preview-grid img, html[data-theme="dark"] .listing-thumb { border-color:var(--line); }
-    html[data-theme="dark"] .splash-screen { background:radial-gradient(circle at 50% 38%, #25342a 0, #18231c 52%, #111714 100%); }
-    html[data-theme="dark"] .splash-logo { box-shadow:0 18px 42px rgba(0,0,0,.3); }
     html[data-theme="dark"] meta[name="theme-color"] { color-scheme:dark; }
       @media (max-width:760px) { .settings-panel { padding-bottom:150px; } }
     .settings-card { padding:20px; background:var(--paper); border:1px solid var(--line); border-radius:17px; box-shadow:0 5px 18px rgba(28,51,39,.04); }
@@ -215,8 +195,13 @@
     .conversation-item strong { color:var(--ink);font-size:13px; }
     .conversation-item span { margin-top:5px;color:var(--muted);font-size:11px; }
     .conversation-item-meta { align-self:flex-start; padding-top:3px; color:var(--muted);font-size:9px;white-space:nowrap; }
+    .conversation-enter { display:inline-flex;align-items:center;gap:4px;margin-top:6px;color:var(--green-dark);font-size:10px;font-weight:800; }
+    .conversation-enter svg { width:13px;height:13px;transition:transform .16s ease; }
+    .conversation-item:hover .conversation-enter svg { transform:translateX(3px); }
     .chat-panel { min-height:510px; display:flex; flex-direction:column; }
     .chat-heading { display:flex;align-items:center;gap:12px;min-height:78px;padding:13px 17px;border-bottom:1px solid var(--line); }
+    .chat-back { display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;padding:0;color:var(--green-dark);background:var(--green-soft);border:0;border-radius:12px;cursor:pointer; }
+    .chat-back svg { width:20px;height:20px; }
     .chat-heading-avatar { width:44px;height:44px; }
     .chat-heading-copy { min-width:0;flex:1; }
     .chat-heading-copy strong,.chat-heading-copy span { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
@@ -239,8 +224,8 @@
     html[data-theme="dark"] .chat-messages { background:linear-gradient(180deg,#1b2420,#151d19); }
     html[data-theme="dark"] .chat-compose textarea { color:#edf3ef;background:#202a24;border-color:var(--line); }
     html[data-theme="dark"] .chat-compose textarea::placeholder { color:#a8b6ad; }
-    @media (max-width:760px) { .conversation-layout { grid-template-columns:1fr;gap:12px; } .conversation-sidebar { min-height:0; } .conversation-sidebar-head { padding:15px 14px 10px; } .conversation-sidebar-head p { margin-bottom:10px; } .conversation-list { display:flex;max-height:114px;overflow-x:auto;overflow-y:hidden;padding:4px 8px 9px; } .conversation-item { flex:0 0 230px;min-height:66px; } .conversation-avatar { width:40px;height:40px; } .chat-panel { min-height:390px; } .chat-messages { min-height:230px;max-height:42vh;padding:15px 12px; } .chat-private-badge { font-size:0;padding:8px; } .chat-private-badge svg { width:16px;height:16px; } }
-    @media (max-width:390px) { .conversation-item { flex-basis:210px; } .chat-compose { padding:10px;gap:7px; } .chat-compose .primary-button { padding:0 13px; } .chat-bubble { max-width:88%; } }
+    @media (max-width:760px) { .conversation-layout { grid-template-columns:1fr;gap:12px; } .conversation-sidebar { min-height:0; } .conversation-sidebar-head { padding:15px 14px 10px; } .conversation-sidebar-head p { margin-bottom:10px; } .conversation-list { display:grid;max-height:360px;overflow:auto;padding:4px 8px 9px; } .conversation-item { flex:initial;min-height:70px; } .conversation-avatar { width:42px;height:42px; } .chat-panel { min-height:390px; } .chat-messages { min-height:230px;max-height:42vh;padding:15px 12px; } .chat-private-badge { font-size:0;padding:8px; } .chat-private-badge svg { width:16px;height:16px; } .chat-back { display:grid; } .conversation-layout.chat-open .conversation-sidebar { display:none; } .conversation-layout:not(.chat-open) .chat-panel { display:none; } }
+    @media (max-width:390px) { .conversation-item { flex-basis:auto; } .chat-compose { padding:10px;gap:7px; } .chat-compose .primary-button { padding:0 13px; } .chat-bubble { max-width:88%; } }
     .search-box { display: flex; align-items: center; gap: 10px; margin: 22px 0 14px; padding: 0 15px; min-height: 52px; background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 5px 18px rgba(28,51,39,.04); }
     .search-box svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--green); }
     .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: 14px; }
@@ -345,18 +330,8 @@
     }
   </style>
 </head>
-<body class="splash-open">
-  <section class="splash-screen" id="splash-screen" aria-labelledby="splash-title">
-    <div class="splash-content">
-      <div class="splash-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-1.3 10H4.3L3 10Z"/><path d="m5 10 2-6h10l2 6M8 10v10m8-10v10M3 10c0 1.7 1.1 2.5 2.5 2.5S8 11.7 8 10c0 1.7 1.1 2.5 2.5 2.5S13 11.7 13 10c0 1.7 1.1 2.5 2.5 2.5S18 11.7 18 10c0 1.7 1.1 2.5 2.5 2.5S23 11.7 23 10"/></svg>
-      </div>
-      <h1 class="splash-title" id="splash-title">Mercado <span>Angola</span></h1>
-      <p class="splash-tagline">Compra e vende perto de ti.</p>
-      <button class="splash-enter" id="splash-enter" type="button">Entrar no mercado</button>
-    </div>
-  </section>
-  <div class="app-shell" id="market-app" hidden>
+<body>
+  <div class="app-shell" id="market-app">
     <header class="topbar">
       <a class="brand" href="#inicio" aria-label="Mercado Angola — início">
         <span class="brand-mark" aria-hidden="true">
@@ -446,7 +421,7 @@
         <section class="view" id="view-mensagens" data-view-panel="mensagens" aria-labelledby="titulo-mensagens" hidden>
           <div class="view-header"><p class="eyebrow"><span class="eyebrow-dot"></span>Falar com a comunidade</p><h1 id="titulo-mensagens">Mensagens</h1><p class="intro">As conversas com compradores e vendedores ficam aqui, dentro do Mercado Angola.</p></div>
           <div id="messages-signin" class="empty-state" hidden>Entra na tua conta para ver e enviar mensagens.</div>
-          <div id="messages-layout" class="conversation-layout" hidden><aside class="conversation-sidebar" aria-label="Lista de conversas"><div class="conversation-sidebar-head"><h2>Conversas</h2><p>As tuas mensagens sobre anúncios, num só lugar.</p><label class="conversation-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></svg><input id="conversation-search-input" type="search" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas"></label></div><div id="conversation-list" class="conversation-list" aria-label="As tuas conversas"></div></aside><section class="chat-panel" aria-label="Conversa"><div id="chat-heading" class="chat-heading"><div class="chat-heading-avatar" aria-hidden="true">MA</div><div class="chat-heading-copy"><strong>Escolhe uma conversa</strong><span>Seleciona uma conversa para começar</span></div></div><div id="chat-messages" class="chat-messages" aria-live="polite"><div class="empty-state">Seleciona uma conversa ou inicia uma através de um anúncio.</div></div><form id="chat-compose" class="chat-compose" hidden><textarea id="chat-input" maxlength="2000" placeholder="Escreve a tua mensagem" aria-label="Mensagem" required></textarea><button class="primary-button" type="submit"><span>Enviar</span></button></form><p id="chat-status" class="chat-status" role="status" aria-live="polite"></p></section></div>
+          <div id="messages-layout" class="conversation-layout" hidden><aside class="conversation-sidebar" aria-label="Lista de conversas"><div class="conversation-sidebar-head"><h2>Conversas</h2><p>As tuas mensagens sobre anúncios, num só lugar.</p><label class="conversation-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></svg><input id="conversation-search-input" type="search" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas"></label></div><div id="conversation-list" class="conversation-list" aria-label="As tuas conversas"></div></aside><section class="chat-panel" aria-label="Conversa"><div id="chat-heading" class="chat-heading"><button id="chat-back" class="chat-back" type="button" aria-label="Voltar à lista de conversas" title="Voltar às conversas" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h12"/></svg></button><div class="chat-heading-avatar" aria-hidden="true">MA</div><div class="chat-heading-copy"><strong>Escolhe uma conversa</strong><span>Seleciona uma conversa para começar</span></div></div><div id="chat-messages" class="chat-messages" aria-live="polite"><div class="empty-state">Seleciona uma conversa ou inicia uma através de um anúncio.</div></div><form id="chat-compose" class="chat-compose" hidden><textarea id="chat-input" maxlength="2000" placeholder="Escreve a tua mensagem" aria-label="Mensagem" required></textarea><button class="primary-button" type="submit"><span>Enviar</span></button></form><p id="chat-status" class="chat-status" role="status" aria-live="polite"></p></section></div>
         </section>
 
         <section class="view" id="view-conta" data-view-panel="conta" aria-labelledby="titulo-conta" hidden>
@@ -516,20 +491,6 @@
     const IMAGE_BUCKET = 'mercado-angola-images';
     const IMAGE_STORAGE_BASE = 'https://br-hidden-poetry-bdtwqj0x.storage.c-8.us-east-2.aws.neon.tech';
     // Navegação e conexão real ao Neon; nenhuma senha de banco fica no HTML.
-    const splashScreen = document.querySelector('#splash-screen');
-    const marketApp = document.querySelector('#market-app');
-    const splashEnter = document.querySelector('#splash-enter');
-    splashEnter.addEventListener('click', () => {
-      splashScreen.hidden = true;
-      marketApp.hidden = false;
-      document.body.classList.remove('splash-open');
-      const homeHeading = document.querySelector('#titulo-inicio');
-      homeHeading.setAttribute('tabindex', '-1');
-      homeHeading.focus({ preventScroll: true });
-    });
-    document.body.classList.add('splash-open');
-    marketApp.hidden = true;
-    splashScreen.hidden = false;
 
     const navigationButtons = document.querySelectorAll('[data-view]');
     const viewPanels = document.querySelectorAll('[data-view-panel]');
@@ -961,7 +922,7 @@
       const allowed = Boolean(signedInUser);
       messagesSignin.hidden = allowed;
       messagesLayout.hidden = !allowed;
-      if (!allowed) { conversations = []; activeConversation = null; }
+      if (!allowed) { conversations = []; activeConversation = null; messagesLayout.classList.remove('chat-open'); }
     }
     function conversationRole(conversation) {
       return conversation.seller_id === signedInUser?.id ? 'Comprador interessado' : 'Vendedor';
@@ -1002,11 +963,13 @@
     function renderConversationList() {
       const term = conversationSearchInput.value.trim().toLocaleLowerCase('pt-AO');
       const filtered = conversations.filter(c => `${c.listing_title || ''} ${conversationRole(c)}`.toLocaleLowerCase('pt-AO').includes(term));
-      conversationList.innerHTML = filtered.length ? filtered.map((c) => `<button class="conversation-item" type="button" data-open-conversation="${escapeAttr(c.id)}" aria-current="${activeConversation?.id === c.id}" aria-label="Abrir conversa: ${escapeAttr(c.listing_title || 'Anúncio')}"><span class="conversation-avatar" aria-hidden="true">${escapeHTML(initialsFor(c.listing_title || 'MA'))}</span><span class="conversation-item-copy"><strong>${escapeHTML(c.listing_title || 'Anúncio')}</strong><span>${escapeHTML(conversationRole(c))} · Mercado Angola</span></span><span class="conversation-item-meta">${escapeHTML(shortConversationTime(c.updated_at || c.created_at))}</span></button>`).join('') : `<div class="empty-state">${conversations.length ? 'Nenhuma conversa corresponde à pesquisa.' : 'Ainda não tens conversas. Abre um anúncio e toca em “Enviar mensagem”.'}</div>`;
+      conversationList.innerHTML = filtered.length ? filtered.map((c) => `<button class="conversation-item" type="button" data-open-conversation="${escapeAttr(c.id)}" aria-current="${activeConversation?.id === c.id}" aria-label="Abrir conversa: ${escapeAttr(c.listing_title || 'Anúncio')}"><span class="conversation-avatar" aria-hidden="true">${escapeHTML(initialsFor(c.listing_title || 'MA'))}</span><span class="conversation-item-copy"><strong>${escapeHTML(c.listing_title || 'Anúncio')}</strong><span>${escapeHTML(conversationRole(c))} · Mercado Angola</span><span class="conversation-enter">Entrar na conversa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></span><span class="conversation-item-meta">${escapeHTML(shortConversationTime(c.updated_at || c.created_at))}</span></button>`).join('') : `<div class="empty-state">${conversations.length ? 'Nenhuma conversa corresponde à pesquisa.' : 'Ainda não tens conversas. Abre um anúncio e toca em “Enviar mensagem”.'}</div>`;
     }
     function paintChatHeading(conversation) {
       const title = conversation?.listing_title || 'Conversa';
-      chatHeading.innerHTML = `<span class="chat-heading-avatar" aria-hidden="true">${escapeHTML(initialsFor(title))}</span><span class="chat-heading-copy"><strong>${escapeHTML(title)}</strong><span>${escapeHTML(conversation ? `${conversationRole(conversation)} · Mensagem privada sobre anúncio` : 'Seleciona uma conversa para começar')}</span></span><span class="chat-private-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Privado</span>`;
+      chatHeading.innerHTML = `<button id="chat-back" class="chat-back" type="button" aria-label="Voltar à lista de conversas" title="Voltar às conversas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h12"/></svg></button><span class="chat-heading-avatar" aria-hidden="true">${escapeHTML(initialsFor(title))}</span><span class="chat-heading-copy"><strong>${escapeHTML(title)}</strong><span>${escapeHTML(conversation ? `${conversationRole(conversation)} · Mensagem privada sobre anúncio` : 'Seleciona uma conversa para começar')}</span></span><span class="chat-private-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Privado</span>`;
+      const backButton = chatHeading.querySelector('#chat-back');
+      backButton.addEventListener('click', () => messagesLayout.classList.remove('chat-open'));
     }
     async function loadMessages(conversationId) {
       const result = await neon.from('market_messages').select('*').eq('conversation_id', conversationId).order('created_at', { ascending: true }).limit(200);
@@ -1017,6 +980,7 @@
     async function openConversation(conversation) {
       activeConversation = conversation;
       paintChatHeading(conversation);
+      messagesLayout.classList.add('chat-open');
       chatCompose.hidden = false;
       chatStatus.textContent = '';
       renderConversationList();
